@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "error": "AttributeError: 'LocoManipSimulator' object has no attribute 'elastic_band'",
+  "video_path": "/root/autodl-tmp/falcon_videos/s1_01p_grounded_full_arm_20260729_151503.mp4",
+  "video_size_bytes": 0,
+  "width": 640,
+  "height": 480,
+  "fps": 20.0,
+  "frame_count": 0,
+  "steps": 0,
+  "sim_time": 0.0,
+  "wall_time": 0.02376791462302208,
+  "state_finite": true,
+  "base_z_min": Infinity,
+  "base_z_max": -Infinity,
+  "base_z_final": 0.793,
+  "max_abs_torque": 0.0,
+  "tracking_body_id": 1,
+  "mujoco_gl": "egl"
+}
