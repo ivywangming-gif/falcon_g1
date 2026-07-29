@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "error": null,
+  "video_path": "/root/autodl-tmp/falcon_videos/s1_01p_grounded_full_arm_v2_20260729_152242.mp4",
+  "video_size_bytes": 3480905,
+  "width": 640,
+  "height": 480,
+  "fps": 20.0,
+  "frame_count": 692,
+  "steps": 6917,
+  "sim_time": 34.58499999999924,
+  "wall_time": 36.63001964241266,
+  "state_finite": true,
+  "base_z_min": 0.06974036957815984,
+  "base_z_max": 0.792754444519598,
+  "base_z_final": 0.0825881952156301,
+  "max_abs_torque": 118.15110005785516,
+  "tracking_body_id": 1,
+  "mujoco_gl": "egl"
+}
