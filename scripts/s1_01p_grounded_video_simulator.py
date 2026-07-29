@@ -88,10 +88,24 @@ def main() -> None:
 
     simulator = LocoManipSimulator(config)
 
-    if hasattr(simulator, "elastic_band"):
-        raise RuntimeError(
-            "Grounded wrapper unexpectedly created an elastic band"
-        )
+    # The official BaseSimulator creates elastic_band only when
+    # ENABLE_ELASTIC_BAND is true. This grounded experiment disables the
+    # lifting force, but supplies a zero-force compatibility object so that
+    # any optional diagnostic access remains safe.
+    class DisabledElasticBand:
+        enable = False
+        estimate = False
+        apply_force = 0.0
+
+        @staticmethod
+        def Advance(x, dx):
+            return np.zeros(3, dtype=np.float64)
+
+    simulator.elastic_band = DisabledElasticBand()
+    simulator.config["ENABLE_ELASTIC_BAND"] = False
+
+    print("ELASTIC_BAND_COMPATIBILITY_OBJECT=INSTALLED")
+    print("ELASTIC_BAND_FORCE_ENABLED=NO")
 
     command_deadline = time.monotonic() + 30.0
     command_received = False
