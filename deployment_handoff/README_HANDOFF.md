@@ -5,7 +5,7 @@
 The latest confirmed full continuous FALCON FIG3 physics replay in this handoff is the 2026-11-07 Isaac replay `G1_ISAAC_F050_FIG3_REPRO_20261107T153752+0800`.
 It completed Rear 4.2 m, Q1, Right 0.7 m, Q2, Rear 3.8 m, and Final Stop in 81.9 simulated seconds. The report records `FIG3_CONTINUOUS_SUCCESS=3/3`, no fall, and final box pose `(8.0666866, 0.6869592, -0.0190042 rad)`.
 
-The selected lower controller is frozen FALCON (`g1_29dof.onnx`, SHA256 `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`) with C4-3100 object feedback (`C4_checkpoint_3100.pt`, SHA256 `1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71`). The C4 checkpoint carries its actor normalization state; use the accompanying 32D frame / 320D history and action contracts. Golden upper reference is in `G1_F3_Deployment/config/golden_q_upper.json` (runtime SHA256 `453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c`). The successful replay used `RUBBER_HAND_PALM_FORWARD_DOWN_V2`.
+The selected lower controller is frozen FALCON (`g1_29dof.onnx`, SHA256 `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`) with C4-3100 object feedback (`C4_checkpoint_3100.pt`, SHA256 `1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71`). The C4 checkpoint carries its actor normalization state; use the accompanying 32D frame / 320D history and action contracts. The successful replay's Golden upper source is `evidence/G1_ISAAC_F050_FIG3_REPRO_20261107/GOLDEN_UPPER_REFERENCE_USED.json` (SHA256 `35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453`). The deployment package's `G1_F3_Deployment/config/golden_q_upper.json` is the runtime container for the same 14 angles (SHA256 `453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c`). The successful replay used `RUBBER_HAND_PALM_FORWARD_DOWN_V2`.
 
 ## Historical source and package boundaries
 
@@ -19,7 +19,7 @@ The successful F050 replay used a 1.40 x 0.70 x 0.80 m, 5 kg box, nominal box-fl
 
 ## Evidence
 
-The full machine-readable result, exact resolved physics, box tuple, action/observation contracts, transition timeline, trace, and two videos are under `evidence/G1_ISAAC_F050_FIG3_REPRO_20261107/`. `MULTIVIEW_OVERVIEW.mp4` and `FULL_WORLD_UNOCCLUDED.mp4` are rendered from the completed replay. The report records all three pushes, both reposition phases, final stop, and no fall.
+The full machine-readable result, exact resolved physics, box tuple, action/observation contracts, transition timeline, trace, Golden source, matching MuJoCo reference XML, and two videos are under `evidence/G1_ISAAC_F050_FIG3_REPRO_20261107/`. `MULTIVIEW_OVERVIEW.mp4` and `FULL_WORLD_UNOCCLUDED.mp4` are rendered from the completed replay. The report records all three pushes, both reposition phases, final stop, and no fall. The MuJoCo XML is the physics source used to reconstruct and match the Isaac startup tuple; the recorded success itself is an Isaac physics replay.
 
 ## Windows deployment migration
 

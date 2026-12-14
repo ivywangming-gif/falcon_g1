@@ -22,7 +22,8 @@
       "role": "runtime_golden_upper_reference",
       "path": "G1_F3_Deployment/config/golden_q_upper.json",
       "sha256": "453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c",
-      "source_sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453"
+      "historical_success_source_path": "evidence/G1_ISAAC_F050_FIG3_REPRO_20261107/GOLDEN_UPPER_REFERENCE_USED.json",
+      "historical_success_source_sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453"
     }
   ],
   "unverified_current_deployment_box_m": [1.12, 0.545, 0.97]
