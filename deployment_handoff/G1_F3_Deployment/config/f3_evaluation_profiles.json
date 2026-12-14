@@ -1,0 +1,20 @@
+{
+  "schema": "G1_F3_EVALUATION_PROFILES.v1",
+  "notes": "DEMO_TASK changes only the task/phase evaluation contract. It does not disable collision checks, change physics, alter the frozen policy, or replace STRICT historical results.",
+  "profiles": {
+    "STRICT": {
+      "ordinary_push_cross_track_warning_m": 0.08,
+      "edge_cross_track_limit_m": 0.08,
+      "edge_along_overrun_m": 0.05,
+      "edge_yaw_limit_deg": 8.0,
+      "final_position_tolerance_m": 0.15
+    },
+    "DEMO_TASK": {
+      "ordinary_push_cross_track_warning_m": 0.08,
+      "edge_cross_track_limit_m": 0.15,
+      "edge_along_overrun_m": 0.18,
+      "edge_yaw_limit_deg": 15.0,
+      "final_position_tolerance_m": 0.15
+    }
+  }
+}

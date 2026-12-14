@@ -1,0 +1,45 @@
+{
+  "schema": "G1_BOX_PUSH_FRAMES_UNITS.v1",
+  "frame_names": ["WORLD", "ROBOT_ROOT", "ROBOT_BASE", "BOX_GEOMETRIC_CENTER", "SENSOR", "MARKER"],
+  "transform_direction": "T_AB maps coordinates expressed in B into A; runtime Transform(frame_from=B, frame_to=A) follows this convention",
+  "world": {
+    "x": "experiment-map x",
+    "y": "experiment-map y",
+    "z": "up",
+    "yaw": "counter-clockwise about +z",
+    "velocity": "m/s world frame"
+  },
+  "body": {
+    "x": "forward",
+    "y": "left",
+    "z": "up",
+    "yaw_rate": "rad/s about +z"
+  },
+  "box": {
+    "origin": "geometric center, never estimated CoM or tag center",
+    "x": "box length axis",
+    "y": "box width axis",
+    "yaw": "box +x relative to world +x, CCW",
+    "velocity": "geometric-center world velocity in m/s"
+  },
+  "units": {
+    "position": "m",
+    "angle": "rad",
+    "linear_velocity": "m/s",
+    "angular_velocity": "rad/s",
+    "timestamps": "s",
+    "confidence": "[0,1]"
+  },
+  "transforms": {
+    "T_world_robot": "T_WORLD_ROBOT_ROOT; root/pelvis pose after sensor-to-root calibration",
+    "T_world_box_geometric_center": "T_WORLD_BOX_GEOMETRIC_CENTER; fixed-camera or fused tracker pose at geometric center",
+    "T_marker_box_center": "T_MARKER_BOX_GEOMETRIC_CENTER; calibrated marker-to-box-center transform",
+    "T_world_camera": "T_WORLD_CAMERA; fixed-camera calibration",
+    "fixed_camera_chain": "T_WORLD_OBJECT = T_WORLD_CAMERA * T_CAMERA_TAG * T_TAG_OBJECT",
+    "onboard_camera_chain": "T_WORLD_OBJECT(t) = T_WORLD_ROBOT_ROOT(t) * T_ROOT_CAMERA * T_CAMERA_TAG * T_TAG_OBJECT",
+    "se3_before_se2": true
+  },
+  "yaw": {"positive": "counter-clockwise about WORLD +z", "wrap": "[-pi, pi]", "interpolation": "shortest angular difference"},
+  "time": {"pose_velocity": "capture timestamp only; causal; no future samples", "freshness": "receive timestamp and capture age", "duplicate_or_out_of_order": "reject per source", "clock_restart": "invalidate source until explicit reinitialization"},
+  "single_convention_required": true
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "G1_F3_DEPLOYMENT_V3_FINAL_OFFLINE_STATUS.v1",
+  "release": "G1_F3_Deployment_V3_FINAL",
+  "task": {
+    "segments": ["Rear 4.2m", "Q1", "Right 0.7m", "Q2", "Rear 3.0m"],
+    "goal_box_se2": [7.2, 0.7, 0.0],
+    "endpoint_tolerance_m": 0.15
+  },
+  "V3_ZIP_SHA256": "RECORDED_IN_ADJACENT_ARCHIVE_SHA256_FILE",
+  "ZIP_INTEGRITY": "PASS_AFTER_CLEAN_EXTRACTION",
+  "CLEAN_INSTALL_STATUS": "PASS",
+  "OFFLINE_SELF_CHECK": "PASS",
+  "SDK2_OFFICIAL_DDS_BUILD": "PASS_COMPILE_ONLY",
+  "UWB_PARSER_TEST": "PASS_INTERFACE_ONLY",
+  "UWB_AGGREGATION_TEST": "PASS_INTERFACE_ONLY",
+  "G1_LOWSTATE_INTERFACE_TEST": "PASS_INTERFACE_ONLY",
+  "ROOT_FRAME_TRANSFORM_TEST": "PASS_INTERFACE_ONLY",
+  "C4_FALCON_SHADOW_TEST": "PASS_INTERFACE_ONLY",
+  "FALCON_WALK_SHADOW_TEST": "PASS_INTERFACE_ONLY",
+  "P_CONTROL_SHADOW_TEST": "PASS_INTERFACE_ONLY",
+  "F3_SUPERVISOR_SHADOW_TEST": "PASS_INTERFACE_ONLY",
+  "MOTOR_OUTPUT_DEFAULT_DISABLED": "YES",
+  "LAB_DAY1_GUIDE_READY": "YES",
+  "UWB_REAL_HARDWARE_TEST": "NOT_RUN",
+  "G1_REAL_LOWSTATE_TEST": "NOT_RUN",
+  "REAL_WALK_TEST": "NOT_RUN",
+  "REAL_PUSH_TEST": "NOT_RUN",
+  "REAL_F3_TEST": "NOT_RUN",
+  "POLICY_WEIGHTS_CHANGED": "NO",
+  "PD_GAINS_CHANGED": "NO",
+  "FULL_D1_CHANGED": "NO",
+  "REAL_G1_LOW_CMD_SENT": "NO",
+  "sdk2_commit": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+  "frozen_assets": {
+    "c4_checkpoint_update": 3100,
+    "falcon_input_dim": 575,
+    "falcon_output_dim": 29,
+    "observation_contract": "32D x 10 history, D-zero contact/force before normalizer",
+    "q_upper_dimension": 14,
+    "q_upper_source_sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+    "q_upper_runtime_sha256": "453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c"
+  },
+  "hardware_boundary": {
+    "software_release_blockers": [],
+    "lab_only_verification": [
+      "UWB serial/device and tag installation",
+      "UWB-to-world calibration and measured accuracy",
+      "SDK2 DDS LowState reception on the target G1",
+      "real G1 mode/control-authority checks",
+      "all motor, walking, pushing, and F3 tests"
+    ],
+    "note": "PASS_INTERFACE_ONLY and PASS_COMPILE_ONLY are not real-sensor or real-motion results."
+  }
+}

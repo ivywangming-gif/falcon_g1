@@ -1,0 +1,39 @@
+{
+  "schema": "FALCON_FIG3_EXECUTION_CONTRACT.v1",
+  "success_evidence": "evidence/G1_ISAAC_F050_FIG3_REPRO_20261107/FIG3_CONTINUOUS_FINAL_REPORT.json",
+  "status": {
+    "continuous_push_segments": 3,
+    "q1_completed": true,
+    "q2_completed": true,
+    "final_stop": true,
+    "fall": false,
+    "simulated_duration_s": 81.9,
+    "final_box_xy_m": [8.066686630249023, 0.6869592070579529],
+    "final_box_yaw_rad": -0.019004156813025475
+  },
+  "controllers": {
+    "lower": "Frozen FALCON G1 29DoF ONNX",
+    "object_feedback": "C4-3100 checkpoint with embedded actor normalizer",
+    "upper_reference": "RUBBER_HAND_PALM_FORWARD_DOWN_V2",
+    "source_commit": "7938e34bacd2648fec60b6e739b7cf25a4eaad51"
+  },
+  "successful_replay_box": {
+    "dimensions_m": [1.4, 0.7, 0.8],
+    "mass_kg": 5.0,
+    "box_floor_friction": 0.5,
+    "com_offset_m": [0.0, 0.0, 0.0]
+  },
+  "task": [
+    {"phase": "PUSH_REAR", "distance_m": 4.2},
+    {"phase": "REPOSITION_Q1", "from": "REAR", "to": "RIGHT"},
+    {"phase": "PUSH_RIGHT", "distance_m": 0.7},
+    {"phase": "REPOSITION_Q2", "from": "RIGHT", "to": "REAR"},
+    {"phase": "PUSH_REAR", "distance_m": 3.8},
+    {"phase": "FINAL_STOP"}
+  ],
+  "goal_box_pose": [8.0, 0.7, 0.0],
+  "observation_contract": "G1_F3_Deployment/manifests/observation_deployment_contract.json",
+  "action_contract": "G1_F3_Deployment/manifests/ppo_action_contract.json",
+  "runner_source": "historical_research_source/scripts/run_planner_conditioned_object_residual_ppo.py",
+  "hardware_status": "NOT_VALIDATED; MOCK/default LowCmd disabled"
+}

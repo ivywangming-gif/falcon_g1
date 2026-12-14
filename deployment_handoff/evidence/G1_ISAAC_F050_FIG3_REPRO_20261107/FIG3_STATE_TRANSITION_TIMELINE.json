@@ -1,0 +1,154 @@
+[
+  {
+    "detail": "segment_00_rear",
+    "from": "RESET",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 0.0,
+    "to": "PUSH"
+  },
+  {
+    "detail": "predictive_stop_segment_00_rear",
+    "from": "PUSH",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 17.6,
+    "to": "STOP_SETTLE"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "STOP_SETTLE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 19.3,
+    "to": "RELEASE"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "RELEASE:WITHDRAW",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 21.1,
+    "to": "RELEASE:ALIGN_ROUTE"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "RELEASE:ALIGN_ROUTE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 23.3,
+    "to": "RELEASE:JOIN_ROUTE"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "RELEASE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 25.5,
+    "to": "TRANSIT"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "TRANSIT",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 31.8,
+    "to": "PRE_ATTACH"
+  },
+  {
+    "detail": "Q1_REAR_TO_RIGHT",
+    "from": "PRE_ATTACH",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 38.2,
+    "to": "ENGAGE"
+  },
+  {
+    "detail": "segment_01_right",
+    "from": "ENGAGE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 39.900000000000006,
+    "to": "PUSH"
+  },
+  {
+    "detail": "predictive_stop_segment_01_right",
+    "from": "PUSH",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 42.400000000000006,
+    "to": "STOP_SETTLE"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "STOP_SETTLE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 44.0,
+    "to": "RELEASE"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "RELEASE:WITHDRAW",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 45.900000000000006,
+    "to": "RELEASE:ALIGN_ROUTE"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "RELEASE:ALIGN_ROUTE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 48.800000000000004,
+    "to": "RELEASE:JOIN_ROUTE"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "RELEASE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 50.400000000000006,
+    "to": "TRANSIT"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "TRANSIT",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 55.6,
+    "to": "PRE_ATTACH"
+  },
+  {
+    "detail": "Q2_RIGHT_TO_REAR",
+    "from": "PRE_ATTACH",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 62.7,
+    "to": "ENGAGE"
+  },
+  {
+    "detail": "segment_02_rear",
+    "from": "ENGAGE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 64.3,
+    "to": "PUSH"
+  },
+  {
+    "detail": "predictive_stop_segment_02_rear",
+    "from": "PUSH",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 80.0,
+    "to": "STOP_SETTLE"
+  },
+  {
+    "detail": "planner_goal_reached",
+    "from": "STOP_SETTLE",
+    "root_teleport": false,
+    "snapshot_restore": false,
+    "time_s": 81.9,
+    "to": "FINAL_STOP"
+  }
+]

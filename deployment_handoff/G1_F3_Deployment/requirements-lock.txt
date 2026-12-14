@@ -1,0 +1,5 @@
+# Compatibility aggregate for mirrors that expect one lock file.
+# Runtime deployment uses requirements-deploy.txt; MuJoCo is optional and is
+# installed only when G1_F3_INSTALL_SIM=1 is set for install.sh.
+-r requirements-deploy.txt
+-r requirements-sim.txt

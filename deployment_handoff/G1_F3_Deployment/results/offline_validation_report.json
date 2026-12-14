@@ -1,0 +1,261 @@
+{
+  "schema": "G1_F3_OFFLINE_VALIDATION.v1",
+  "hardware": {
+    "uwb": "NOT_PRESENT",
+    "g1": "NOT_PRESENT",
+    "lowcmd_published": false
+  },
+  "c4_observation_replay": {
+    "status": "PASS_INTERFACE_ONLY",
+    "observation_builder": "runtime.observation.GeneralObservationBuilder",
+    "history_shape": [
+      10,
+      32
+    ],
+    "flattened_observation_dim": 320,
+    "normalizer_applied_once": true,
+    "contact_force_contract": "D-zero before frozen normalizer",
+    "rows": 357,
+    "first": {
+      "timestamp_s": 0.10000000000000002,
+      "observation_shape": [
+        320
+      ],
+      "history_shape": [
+        10,
+        32
+      ],
+      "contact_slots_raw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "command": [
+        0.23999999463558197,
+        0.03999999910593033,
+        -0.07999999821186066
+      ],
+      "sigma_m": 0.0
+    },
+    "last": {
+      "timestamp_s": 35.69999999999981,
+      "observation_shape": [
+        320
+      ],
+      "history_shape": [
+        10,
+        32
+      ],
+      "contact_slots_raw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "command": [
+        0.3101964294910431,
+        0.064057357609272,
+        0.025721102952957153
+      ],
+      "sigma_m": 4.2
+    },
+    "cpu_inference_timing": {
+      "samples": 357,
+      "warmup_samples_excluded": 1,
+      "target_hz": 10.0,
+      "first_ms": 0.502857961691916,
+      "steady_mean_ms": 0.06231702334414958,
+      "steady_p50_ms": 0.05907000740990043,
+      "steady_p95_ms": 0.08074272773228586,
+      "steady_max_ms": 0.14621298760175705,
+      "measurement": "time.perf_counter wall time around one frozen inference call"
+    },
+    "physics_success_claim": false
+  },
+  "uwb_protocol_mock": {
+    "status": "PASS_INTERFACE_ONLY",
+    "supported_protocols": [
+      "NODE_FRAME1",
+      "ANCHOR_FRAME0",
+      "NODE_FRAME2"
+    ],
+    "frame_header": [
+      85,
+      4
+    ],
+    "decoded_tag_id": 7,
+    "decoded_timestamp_s": 1.234,
+    "decoded_position_m": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "decoded_velocity_mps": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "stream_chunked_decode_count": 1,
+    "nodeframe1_nodes": 3,
+    "anchorframe0_nodes": 3,
+    "aggregated_box_center_m": [
+      4.0,
+      5.0,
+      0.0
+    ],
+    "aggregated_box_yaw_rad": 0.30139137684617756,
+    "robot_yaw_source": "explicit_G1_IMU_argument_in_real_mode",
+    "real_serial_test": "NOT_RUN"
+  },
+  "falcon_straight_interface": {
+    "status": "PASS_INTERFACE_ONLY",
+    "model_input_dim": 575,
+    "model_output_dim": 29,
+    "ticks": 30,
+    "zero_stop_ticks": 10,
+    "cpu_inference_timing": {
+      "samples": 30,
+      "warmup_samples_excluded": 1,
+      "target_hz": 50.0,
+      "first_ms": 1.5044569736346602,
+      "steady_mean_ms": 0.06303354969312405,
+      "steady_p50_ms": 0.060211983509361744,
+      "steady_p95_ms": 0.07424477953463791,
+      "steady_max_ms": 0.1088230637833476,
+      "measurement": "time.perf_counter wall time around one frozen inference call"
+    },
+    "lowcmd_published": false,
+    "physical_gait_success_claim": false
+  },
+  "p_control_interface": {
+    "status": "PASS_INTERFACE_ONLY",
+    "phase_after_reacquire": "PUSH",
+    "command_count": 15,
+    "all_commands_finite": true,
+    "physics_waypoint_success_claim": false
+  },
+  "sdk2_mock_interface": {
+    "status": "PASS_INTERFACE_ONLY",
+    "roundtrip_bytes": 424,
+    "joint_count": 29,
+    "mode_machine": 5,
+    "mode_pr": 0,
+    "crc_valid": true,
+    "duplicate_rejected": true,
+    "freshness": {
+      "received": 2,
+      "accepted": 1,
+      "duplicates": 1,
+      "out_of_order": 0,
+      "invalid": 0,
+      "estimated_dropped": 0,
+      "last_sequence": 20,
+      "last_timestamp_s": 0.02,
+      "first_timestamp_s": 0.02,
+      "effective_rate_hz": 0.0,
+      "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+    },
+    "lowcmd_published": false,
+    "real_lowstate_test": "NOT_RUN"
+  },
+  "root_frame_transform": {
+    "status": "PASS_INTERFACE_ONLY",
+    "offset_root_m": [
+      0.2,
+      -0.1,
+      0.3
+    ],
+    "position_error_m": 1.1102230246251565e-16,
+    "velocity_error_mps": 0.0,
+    "tag_is_not_root": true
+  },
+  "shadow_regression": {
+    "status": "PASS_INTERFACE_ONLY",
+    "pass": true,
+    "statuses": {
+      "c4_falcon_shadow": "PASS_INTERFACE_ONLY",
+      "fault_stop_shadow": "PASS_FAULT_STOP",
+      "falcon_walk_shadow": "PASS_INTERFACE_ONLY",
+      "p_control_shadow": "PASS_INTERFACE_ONLY",
+      "f3_supervisor_shadow": "PASS_INTERFACE_ONLY"
+    },
+    "c4_falcon_shadow": {
+      "status": "PASS_INTERFACE_ONLY",
+      "samples_processed": 8,
+      "source_stats": {
+        "lowstate": {
+          "received": 8,
+          "accepted": 8,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "invalid": 0,
+          "estimated_dropped": 0,
+          "last_sequence": 160,
+          "last_timestamp_s": 0.16,
+          "first_timestamp_s": 0.02,
+          "effective_rate_hz": 49.99999999999999,
+          "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+        },
+        "uwb": {
+          "received": 8,
+          "accepted": 8,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "invalid": 0,
+          "estimated_dropped": 0,
+          "last_sequence": null,
+          "last_timestamp_s": 0.16,
+          "first_timestamp_s": 0.02,
+          "effective_rate_hz": 49.99999999999999,
+          "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+        },
+        "samples_inferred": 8,
+        "fault_latched": false,
+        "fault_reason": "NONE",
+        "lowcmd_published": false
+      },
+      "observation_contract": {
+        "c4_dim": 320,
+        "c4_history": [
+          10,
+          32
+        ],
+        "falcon_dim": 575,
+        "falcon_history": [
+          5,
+          115
+        ],
+        "contact_slots": "D-zero before normalizer"
+      },
+      "lowcmd_published": false
+    },
+    "fault_stop_shadow": {
+      "status": "PASS_FAULT_STOP",
+      "safe_stop_rows": 1,
+      "lowcmd_published": false
+    },
+    "falcon_walk_shadow": {
+      "status": "PASS_INTERFACE_ONLY",
+      "ticks": 8,
+      "lowcmd_published": false
+    },
+    "p_control_shadow": {
+      "status": "PASS_INTERFACE_ONLY",
+      "phase_after_reacquire": "PUSH",
+      "lowcmd_published": false
+    },
+    "f3_supervisor_shadow": {
+      "status": "PASS_INTERFACE_ONLY",
+      "push_segments": 3,
+      "reposition_segments": 2,
+      "full_f3_physics_replay": "NOT_RUN",
+      "lowcmd_published": false
+    },
+    "hardware": {
+      "uwb": "MOCK_ONLY",
+      "g1": "MOCK_ONLY",
+      "real_tests": "NOT_RUN"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "G1_F3_SDK2_OFFICIAL_DDS_BUILD.v1",
+  "status": "PASS_COMPILE_ONLY",
+  "sdk2_commit": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+  "architecture": "x86_64",
+  "source_path_external": "external source checkout (not embedded)",
+  "install_prefix_external": "external SDK2 install prefix (not embedded)",
+  "bridge_build_log": "release evidence log outside archive",
+  "official_dds_symbols_linked": true,
+  "lowstate_packet_received": false,
+  "real_robot_connected": false,
+  "lowcmd_published": false,
+  "motion_service_released": false,
+  "hardware_test": "NOT_RUN",
+  "note": "Compilation against the official external SDK2 library passed; no DDS participant or G1 was opened during release preparation."
+}

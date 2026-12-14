@@ -1,0 +1,109 @@
+{
+  "counts": {
+    "reconstructed_match": 1
+  },
+  "dr_alpha_unique": [
+    1.0
+  ],
+  "entries": [
+    {
+      "physics": {
+        "box_ground_mu_target": 0.5,
+        "com_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "diagonal_inertia": [
+          0.47083333134651184,
+          0.0,
+          0.0,
+          0.0,
+          1.0833333730697632,
+          0.0,
+          0.0,
+          0.0,
+          1.0208333730697632
+        ],
+        "dimensions_m": [
+          1.399999976158142,
+          0.699999988079071,
+          0.800000011920929
+        ],
+        "domain_block": 1,
+        "dr_alpha": 1.0,
+        "dynamic_friction": 0.5,
+        "mass_kg": 5.0,
+        "nominal_anchor": false,
+        "physics_source": "MUJOCO_F050_RUNTIME_TUPLE_RECONSTRUCTED",
+        "restitution": 0.0,
+        "runtime_geometry_mutation": false,
+        "startup_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "static_friction": 0.5,
+        "tuple_index": 2,
+        "tuple_lifetime": "scene_block"
+      },
+      "tuple_index": 2
+    }
+  ],
+  "entry_count": 1,
+  "schema": "RA_L_THREE_SCENE_FULL_D1_STARTUP_TUPLES.v1",
+  "source": "MUJOCO_F050_RUNTIME_TUPLE_RECONSTRUCTED_FROM_LIVE_RUN",
+  "source_artifacts": {
+    "compiled_xml": {
+      "box_geom": {
+        "conaffinity": "1",
+        "condim": "3",
+        "contype": "1",
+        "friction": "0.5 0.5 0.0001",
+        "name": "push_box_geom",
+        "rgba": "0.72 0.42 0.18 1",
+        "size": "0.699999988079 0.34999999404 0.40000000596",
+        "solimp": "0.9 0.95 0.001",
+        "solref": "0.02 1",
+        "type": "box"
+      },
+      "box_ground_pair": {
+        "friction": "0.5 0.5 0.0001",
+        "geom1": "floor",
+        "geom2": "push_box_geom",
+        "name": "floor_push_box"
+      },
+      "floor_geom": {
+        "material": "groundplane",
+        "name": "floor",
+        "size": "0 0 0.05",
+        "type": "plane"
+      },
+      "option": {
+        "cone": "elliptic",
+        "integrator": "Euler",
+        "timestep": "0.005"
+      },
+      "path": "/home/ivy/robotics/runs/G1_RA_L_MUJOCO_RECOVERY_CANONICAL_20261106T164200-0700/artifacts/generated_xml/p0_adapter_5c81be414a5c/camera_fixed_F050_isaac_runtime_adapter_2_obstacles.xml",
+      "sha256": "c3b9a03d174c584062492a64cc5f817ce08016c7069770506d939713b3542d5e"
+    },
+    "friction_audit": {
+      "path": "/home/ivy/robotics/runs/G1_RA_L_MUJOCO_RECOVERY_CANONICAL_20261106T164200-0700/results/P0_FIG3_RECOVERY/BOX_GROUND_EFFECTIVE_FRICTION_AUDIT.json",
+      "sha256": "ba00dac8d3b40626058ae495dc1c7549efa86b28971dc9aa6258910154cd37fd"
+    },
+    "mujoco_report": {
+      "path": "/home/ivy/robotics/runs/G1_RA_L_MUJOCO_RECOVERY_CANONICAL_20261106T164200-0700/results/CAMERA_FIXED_FIG3/F050/FIG3_MUJOCO_2.json",
+      "sha256": "97aaf62f2f2436dea0e6e6cd80dc94a4101eb30350e3bd3564a8cf230226dd9f"
+    },
+    "state_jsonl": {
+      "path": "/home/ivy/robotics/runs/G1_RA_L_MUJOCO_RECOVERY_CANONICAL_20261106T164200-0700/results/CAMERA_FIXED_FIG3/F050/PHYSICS_RENDER_STATES.jsonl",
+      "sha256": "37428303fc9d9fc64aa5d27691825b8e0bd5fb97a3f8e6f70e5815cf96926237"
+    },
+    "state_manifest": {
+      "path": "/home/ivy/robotics/runs/G1_RA_L_MUJOCO_RECOVERY_CANONICAL_20261106T164200-0700/results/CAMERA_FIXED_FIG3/F050/PHYSICS_RENDER_STATE_MANIFEST.json",
+      "sha256": "f96306a5079a84b8ded0a76863803eef96b66cd27ab700b18b1a68c9fe3a9889"
+    }
+  },
+  "source_sha256": "c3b9a03d174c584062492a64cc5f817ce08016c7069770506d939713b3542d5e",
+  "startup_only_geometry": true
+}

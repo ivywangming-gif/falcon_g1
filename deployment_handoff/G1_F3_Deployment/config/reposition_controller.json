@@ -1,0 +1,71 @@
+{
+  "schema": "ROBOT_ONLY_REPOSITION_CONTROLLER.v1",
+  "phases": [
+    "SETTLE",
+    "RELEASE",
+    "REPOSITION",
+    "PRE_ATTACH",
+    "ENGAGE"
+  ],
+  "controller": "body-frame proportional position/yaw feedback",
+  "gains": {
+    "vx": 1.35,
+    "vy": 1.35,
+    "wz": 2.0
+  },
+  "lookahead_waypoints": 6,
+  "command_bounds": {
+    "vx_mps": [
+      -0.36,
+      0.36
+    ],
+    "vy_mps": [
+      -0.12,
+      0.12
+    ],
+    "wz_radps": [
+      -0.3,
+      0.3
+    ]
+  },
+  "rate_limits_per_0.1_s": [
+    0.03,
+    0.04,
+    0.08
+  ],
+  "settle": {
+    "box_speed_mps_lt": 0.025,
+    "box_yaw_rate_radps_lt": 0.05,
+    "command_norm_lt": 0.025,
+    "stable_samples": 5,
+    "contact_threshold_n": 1.0
+  },
+  "release": {
+    "withdraw_extension_m": 0.3,
+    "contact_threshold_n": 1.0,
+    "alignment_distance_m": 0.08,
+    "alignment_yaw_rad": 0.10471975511965977
+  },
+  "transit": {
+    "controller": "robot-only P-control",
+    "lookahead": 6,
+    "goal_distance_m": 0.12,
+    "contact_threshold_n": 1.0
+  },
+  "pre_attach": {
+    "clearance_m": 0.16,
+    "alignment_distance_m": 0.08,
+    "tangent_tolerance_m": 0.06,
+    "yaw_tolerance_rad": 0.10471975511965977,
+    "stable_samples": 3,
+    "contact_threshold_n": 1.0
+  },
+  "engage": {
+    "inward_bias_m": 0.05,
+    "positive_box_progress_m": 0.01,
+    "centerline_tangent_m": 0.08,
+    "centerline_normal_m": 0.15,
+    "yaw_tolerance_rad": 0.20943951023931956
+  },
+  "source_semantics": "validated Figure-3 continuous executor; no PPO inference during reposition"
+}

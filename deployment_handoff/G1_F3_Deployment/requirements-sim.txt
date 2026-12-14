@@ -1,0 +1,3 @@
+# Optional MuJoCo rendering/simulation dependency.  Not needed for live
+# read-only, UWB aggregation, or Shadow inference.
+mujoco==3.3.6

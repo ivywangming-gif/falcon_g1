@@ -1,0 +1,69 @@
+{
+  "schema": "STATIC_EXPERIMENT_MAP.v1",
+  "map_id": "FIG3_PHYSICAL_ACCESS_AWARE_EXAMPLE",
+  "workspace_bounds_xy_m": [
+    -2.0,
+    -2.0,
+    10.0,
+    8.0
+  ],
+  "walls": [
+    {
+      "name": "door_wall_lower",
+      "center_xy_m": [
+        5.15,
+        0.65
+      ],
+      "size_xy_m": [
+        0.3,
+        5.3
+      ]
+    },
+    {
+      "name": "door_wall_upper",
+      "center_xy_m": [
+        5.15,
+        6.35
+      ],
+      "size_xy_m": [
+        0.3,
+        3.3
+      ]
+    }
+  ],
+  "door": {
+    "center_xy_m": [
+      5.15,
+      4.0
+    ],
+    "clear_interval_y_m": [
+      3.3,
+      4.7
+    ],
+    "clear_width_m": 1.4
+  },
+  "obstacles": [
+    {
+      "name": "fig3_lower_shelf",
+      "center_xy_m": [
+        1.8,
+        -0.75
+      ],
+      "size_xy_m": [
+        1.8,
+        0.45
+      ]
+    }
+  ],
+  "start_box_se2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "goal_box_se2": [
+    8.0,
+    0.7,
+    0.0
+  ],
+  "note": "Example only; runtime consumes any map with this schema."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "GENERAL_ACTOR_ACTION_DEPLOYMENT_CONTRACT.v1",
+  "input": "raw_observation -> frozen-normalized U300 actor",
+  "output": "deterministic actor mean before environment tanh/action mapping",
+  "raw_actor_mean": {
+    "shape": [
+      3
+    ],
+    "components": [
+      "ax",
+      "ay",
+      "aw"
+    ]
+  },
+  "tanh_mapping": {
+    "vx": "clip(0.30 + 0.06*tanh(ax), 0.24, 0.36)",
+    "vy": "0.12*tanh(ay)",
+    "wz": "0.30*tanh(aw)"
+  },
+  "physical_command_clipping": {
+    "PUSH": {
+      "vx_mps": [
+        0.24,
+        0.36
+      ],
+      "vy_mps": [
+        -0.12,
+        0.12
+      ],
+      "wz_radps": [
+        -0.3,
+        0.3
+      ]
+    },
+    "REPOSITION": {
+      "vx_mps": [
+        -0.36,
+        0.36
+      ],
+      "vy_mps": [
+        -0.12,
+        0.12
+      ],
+      "wz_radps": [
+        -0.3,
+        0.3
+      ]
+    }
+  },
+  "rate_limits_per_0.1_s": {
+    "vx_mps": 0.03,
+    "vy_mps": 0.04,
+    "wz_radps": 0.08
+  },
+  "walking_flag": 1.0,
+  "command_frequency_hz": 10.0,
+  "falcon_frequency_hz": 50.0,
+  "rate_limiter_count": 1,
+  "rate_limiter_reset_at_planner_nodes": false,
+  "source_checkpoint_sha256": "a37001f950737594a8621f1bd60b4da7a4e71d19b17da284263223cdf827cc6c",
+  "unchanged_from_source_contract": true
+}

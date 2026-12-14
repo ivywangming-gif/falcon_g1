@@ -1,0 +1,58 @@
+schema: G1_BOX_PUSH_HARDWARE_BINDING_TEMPLATE.v2
+status: PENDING_FIELD_CONFIGURATION
+mode: REAL_READONLY_BRINGUP_FIRST
+real_mode_requires_all_fields: true
+
+uwb:
+  provider: NOOPLOOP_LINKTRACK_SERIAL
+  protocol: NODE_FRAME1_OR_ANCHOR_FRAME0
+  receiver_mode: SINGLE_RECEIVER_MULTI_NODE
+  serial_device: /dev/ttyUSB_UWB_PREFERRED_BY_LAB
+  baudrate: 921600
+  timeout_s: 0.10
+  timestamp_scale_s: 0.001
+  robot_tag_id: PENDING_ROBOT_TAG_ID
+  box_tag_ids: [PENDING_BOX_TAG_A_ID, PENDING_BOX_TAG_B_ID]
+  max_tag_age_s: 0.20
+  uwb_to_world_translation_m: [PENDING_X_M, PENDING_Y_M, PENDING_Z_M]
+  uwb_to_world_yaw_rad: PENDING_WORLD_YAW_RAD
+  robot_tag_offset_root_m: [PENDING_TAG_X_ROOT_M, PENDING_TAG_Y_ROOT_M, PENDING_TAG_Z_ROOT_M]
+  box_tag_offsets_local_m:
+    tag_a: [PENDING_X_A_M, PENDING_Y_A_M, PENDING_Z_A_M]
+    tag_b: [PENDING_X_B_M, PENDING_Y_B_M, PENDING_Z_B_M]
+
+g1_state:
+  provider: UNITREE_SDK2_LOWSTATE_READONLY
+  network_interface: PENDING_LAB_INTERFACE
+  dds_domain: PENDING_LAB_DDS_DOMAIN
+  state_topic: rt/lowstate
+  root_frame: ROBOT_ROOT
+  imu_yaw_source: LOWSTATE_IMU_QUATERNION
+  joint_state_source: LOWSTATE_MOTOR_STATE
+  joint_count: 29
+  joint_order_manifest: manifests/falcon_joint_order_audit.json
+  bridge_command: [PENDING_BUILD_PATH, --live-readonly]
+
+frames:
+  world_frame: WORLD
+  uwb_frame: LINKTRACK_LOCAL
+  robot_root_frame: ROBOT_ROOT
+  box_frame: BOX_GEOMETRIC_CENTER
+  calibration_method: STATIC_SITE_SURVEY_AND_YAW_ALIGNMENT
+
+sensor_stack: UWB_LINKTRACK_PLUS_G1_IMU_LOWSTATE
+legacy_inputs_disabled:
+  camera: true
+  lidar: true
+
+safety:
+  real_mode_authorized: false
+  publish_lowcmd: false
+  release_motion_service: false
+  readonly_monitor_only: true
+
+notes:
+  - Fill Tag IDs, rigid offsets, serial path, network interface, DDS domain, and world transform on site.
+  - Run the UWB monitor and G1 read-only monitor independently before any control procedure.
+  - This template contains no fabricated laboratory calibration values.
+  - No control command is enabled by this file.

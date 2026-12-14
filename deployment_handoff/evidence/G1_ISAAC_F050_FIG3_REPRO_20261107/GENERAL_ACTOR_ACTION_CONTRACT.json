@@ -1,0 +1,33 @@
+{
+  "GENERAL_ACTOR_ACTION_CONTRACT_PASS": true,
+  "actor_output_dim": 3,
+  "checkpoint": "/home/ivy/robotics/runs/C4_OBS_DR_RECOVERY_500_20261103T082402+0800/checkpoints/checkpoint_3100.pt",
+  "checkpoint_logstd": [
+    -0.6287598013877869,
+    -1.1595792770385742,
+    -0.9545071721076965
+  ],
+  "checkpoint_sha256": "1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71",
+  "checkpoint_std": [
+    0.5332527160644531,
+    0.31361809372901917,
+    0.3850018382072449
+  ],
+  "checkpoint_update": 3100,
+  "critic_instantiated": false,
+  "distribution": "3-D diagonal Gaussian raw latent",
+  "evaluation_action": "deterministic actor mean",
+  "physical_mapping": {
+    "vx": "clip(0.30 + 0.06*tanh(ax), 0.24, 0.36)",
+    "vy": "0.12*tanh(ay)",
+    "wz": "0.30*tanh(aw)"
+  },
+  "q_upper_sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+  "rate_limiter_per_0p1s": [
+    0.03,
+    0.04,
+    0.08
+  ],
+  "schema": "GENERAL_ACTOR_ACTION_CONTRACT.v1",
+  "walking_flag": 1.0
+}

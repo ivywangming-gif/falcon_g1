@@ -1,0 +1,20 @@
+{
+  "schema": "GENERAL_U300_NO_EXTERNAL_CONTACT_SENSOR_PROFILE.v1",
+  "actor_input_dim": 320,
+  "frame_dim": 32,
+  "history_length": 10,
+  "history_order": "oldest_to_newest; append exactly once per 10-Hz tick",
+  "history_reset": "only explicit HOLD->INITIALIZE; no reset/re-anchor at 0.35/0.70-m P1 nodes or push/reposition handoff",
+  "contact_force_fields": {
+    "left_contact": "fixed neutral zero",
+    "right_contact": "fixed neutral zero",
+    "left_force_norm": "fixed neutral zero",
+    "right_force_norm": "fixed neutral zero"
+  },
+  "contact_hardware_required": false,
+  "tactile_modbus": false,
+  "tactile_udp": false,
+  "tactile_freshness_watchdog": false,
+  "validity_not_added_to_actor": true,
+  "all_missing_input_behavior_explicit": true
+}

@@ -1,0 +1,5548 @@
+{
+  "CURRENT_FIG3_REPOSITION_PATH_VALID": "PENDING_RUNTIME_PREFLIGHT",
+  "cases": [
+    {
+      "box_pose_q": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "case": "Q1_REAR_TO_RIGHT",
+      "collision_free_numeric": true,
+      "full_g1_replay": "NOT_RUN_GEOMETRIC_PREFLIGHT_ONLY",
+      "planned_base_xy": [
+        [
+          3.2,
+          0.0
+        ],
+        [
+          3.2,
+          -0.04999999999999982
+        ],
+        [
+          3.2,
+          -0.09999999999999987
+        ],
+        [
+          3.2,
+          -0.1499999999999999
+        ],
+        [
+          3.2,
+          -0.19999999999999996
+        ],
+        [
+          3.2,
+          -0.25
+        ],
+        [
+          3.2,
+          -0.2999999999999998
+        ],
+        [
+          3.2,
+          -0.34999999999999987
+        ],
+        [
+          3.25,
+          -0.3999999999999999
+        ],
+        [
+          3.25,
+          -0.44999999999999996
+        ],
+        [
+          3.25,
+          -0.5
+        ],
+        [
+          3.3000000000000007,
+          -0.5499999999999998
+        ],
+        [
+          3.3500000000000005,
+          -0.5999999999999999
+        ],
+        [
+          3.4000000000000004,
+          -0.6499999999999999
+        ],
+        [
+          3.45,
+          -0.6499999999999999
+        ],
+        [
+          3.5,
+          -0.7
+        ],
+        [
+          3.5500000000000007,
+          -0.7
+        ],
+        [
+          3.6000000000000005,
+          -0.7
+        ],
+        [
+          3.6500000000000004,
+          -0.7
+        ],
+        [
+          3.7,
+          -0.7
+        ],
+        [
+          3.75,
+          -0.7
+        ],
+        [
+          3.8000000000000007,
+          -0.7
+        ],
+        [
+          3.8500000000000005,
+          -0.7
+        ],
+        [
+          3.9000000000000004,
+          -0.7
+        ],
+        [
+          3.95,
+          -0.7
+        ],
+        [
+          4.0,
+          -0.7
+        ],
+        [
+          4.050000000000001,
+          -0.7
+        ],
+        [
+          4.1000000000000005,
+          -0.7
+        ],
+        [
+          4.15,
+          -0.7
+        ],
+        [
+          4.2,
+          -0.7
+        ]
+      ],
+      "planner_edge_index": 7,
+      "source_face": "rear",
+      "target_face": "right"
+    },
+    {
+      "box_pose_q": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "case": "Q2_RIGHT_TO_REAR",
+      "collision_free_numeric": true,
+      "full_g1_replay": "NOT_RUN_GEOMETRIC_PREFLIGHT_ONLY",
+      "planned_base_xy": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          4.15,
+          0.0
+        ],
+        [
+          4.1000000000000005,
+          0.0
+        ],
+        [
+          4.050000000000001,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          3.95,
+          0.0
+        ],
+        [
+          3.9000000000000004,
+          0.0
+        ],
+        [
+          3.8500000000000005,
+          0.0
+        ],
+        [
+          3.8000000000000007,
+          0.0
+        ],
+        [
+          3.75,
+          0.0
+        ],
+        [
+          3.7,
+          0.0
+        ],
+        [
+          3.6500000000000004,
+          0.0
+        ],
+        [
+          3.6000000000000005,
+          0.0
+        ],
+        [
+          3.5500000000000007,
+          0.0
+        ],
+        [
+          3.5,
+          0.0
+        ],
+        [
+          3.45,
+          0.050000000000000266
+        ],
+        [
+          3.4000000000000004,
+          0.050000000000000266
+        ],
+        [
+          3.3500000000000005,
+          0.10000000000000009
+        ],
+        [
+          3.3000000000000007,
+          0.1499999999999999
+        ],
+        [
+          3.25,
+          0.20000000000000018
+        ],
+        [
+          3.25,
+          0.25
+        ],
+        [
+          3.25,
+          0.30000000000000027
+        ],
+        [
+          3.2,
+          0.3500000000000001
+        ],
+        [
+          3.2,
+          0.40000000000000036
+        ],
+        [
+          3.2,
+          0.4500000000000002
+        ],
+        [
+          3.2,
+          0.5
+        ],
+        [
+          3.2,
+          0.5500000000000003
+        ],
+        [
+          3.2,
+          0.6000000000000001
+        ],
+        [
+          3.2,
+          0.6500000000000004
+        ],
+        [
+          3.2,
+          0.7000000000000002
+        ]
+      ],
+      "planner_edge_index": 9,
+      "source_face": "right",
+      "target_face": "rear"
+    }
+  ],
+  "full_g1_preflight_pass": "NOT_RUN",
+  "full_g1_preflight_required": true,
+  "geometry": {
+    "com_offset_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_m": [
+      1.12,
+      0.545,
+      0.97
+    ],
+    "friction_pair_5d": [
+      0.5,
+      0.5,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "mass_kg": 2.0
+  },
+  "initial_template": "rear",
+  "initial_template_mode": "FIXED_INITIAL_TEMPLATE",
+  "physical_template": {
+    "front": {
+      "measured_rel_xy_median": [
+        0.8208421921730042,
+        0.026755942031741142
+      ],
+      "normal_gap_m": 0.2608421921730042,
+      "relative_yaw_median_rad": -3.112394282506558,
+      "source": "MEASURED_OLD_TEMPLATE_CLEARANCE_REAPPLIED_TO_NEW_HALF_EXTENTS",
+      "tangent_offset_m": -0.026755942031741142
+    },
+    "left": {
+      "measured_rel_xy_median": [
+        -0.028139279065304074,
+        0.5327306267225822
+      ],
+      "normal_gap_m": 0.2602306267225821,
+      "relative_yaw_median_rad": -1.5361341573297977,
+      "source": "MEASURED_OLD_TEMPLATE_CLEARANCE_REAPPLIED_TO_NEW_HALF_EXTENTS",
+      "tangent_offset_m": 0.028139279065304074
+    },
+    "rear": {
+      "measured_rel_xy_median": [
+        -0.8208421921730042,
+        -0.026755942031741142
+      ],
+      "normal_gap_m": 0.2608421921730042,
+      "relative_yaw_median_rad": -0.029198371083235086,
+      "source": "MEASURED_OLD_TEMPLATE_CLEARANCE_REAPPLIED_TO_NEW_HALF_EXTENTS",
+      "tangent_offset_m": -0.026755942031741142
+    },
+    "right": {
+      "measured_rel_xy_median": [
+        0.028139279065304074,
+        -0.5327306267225822
+      ],
+      "normal_gap_m": 0.2602306267225821,
+      "relative_yaw_median_rad": 1.5361341573297977,
+      "source": "MEASURED_OLD_TEMPLATE_CLEARANCE_REAPPLIED_TO_NEW_HALF_EXTENTS",
+      "tangent_offset_m": 0.028139279065304074
+    }
+  },
+  "planner_contract": {
+    "astar_resolution_m": 0.05,
+    "astar_weight": 1.25,
+    "bounds": [
+      -2.0,
+      -2.0,
+      10.0,
+      8.0
+    ],
+    "cost_model": {
+      "heuristic_mode": "EUCLIDEAN",
+      "lambda_face_m": 6.135,
+      "lazy_full_g1_replay": true,
+      "max_expansions": 100000,
+      "primitive_switch_cost_m": 0.1,
+      "push_length_weight": 1.0,
+      "reposition_path_weight": 1.0,
+      "search_weight": 20.0,
+      "turn_cost_weight_m_per_rad": 0.2
+    },
+    "full_g1_replay_status": "NOT_RUN_GEOMETRIC_PREFLIGHT_ONLY",
+    "old_plan_sha256": "ca9a9f0fd8b8a1745d1fac23853397540f9a3c32c2ea1e9b6e4d0a67fbd32864",
+    "old_plan_source": "provenance/FIG3_P1_PLAN.json",
+    "planner_source": "planner/access_aware_planner.py",
+    "planner_source_sha256": "553d398b90b324fa2c7ba12490004497c5b4f209a3ccd48f19784e065728b910",
+    "robot_radius_m": 0.30503462028254147,
+    "tracking_margin_m": 0.08920371532440174
+  },
+  "planner_edge_sequence": [
+    {
+      "base_path_xy": [],
+      "box_poses": [],
+      "checks": {
+        "base_accessibility_pass": true,
+        "lambda": 0,
+        "stance_validity_pass": true,
+        "virtual_start": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {},
+      "cost": 0.0,
+      "edge_id": "START_rear",
+      "edge_type": "START",
+      "entry_condition": "initial_state_valid",
+      "exit_condition": "initial_stance_ready",
+      "expected_next_phase": "PUSH",
+      "primitive_family": null,
+      "reference_length_m": 0.0,
+      "reference_se2": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": null,
+      "source_face": null,
+      "source_q": null,
+      "target_face": "rear",
+      "target_q": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.049999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.09999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.19999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.24999999999999994,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.35,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.39999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.4499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.4999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.5499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.6,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.6499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.049999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.09999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.15,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.19999999999999998,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.24999999999999994,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.3,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.35,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.39999999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.4499999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.4999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.5499999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.6,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.6499999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.7,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 0.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            -0.56,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": -0.8208421921730042,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 0.7,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            0.1399999999999999,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": -0.12084219217300429,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.049999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.09999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.19999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.24999999999999994,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.35,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.39999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.4499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.4999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.5499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.6,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.6499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": -0.8208421921730042,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 0.7,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.7999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.85,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.8999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.95,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0499999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.25,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.2999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.3499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 0.7,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.75,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.7999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.85,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.8999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 0.95,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.0499999999999998,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.0999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.15,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.1999999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.25,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.2999999999999998,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.3499999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.4,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 0.7,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            0.1399999999999999,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": -0.12084219217300429,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 1.4,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            0.8399999999999999,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 0.5791578078269957,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 0.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.7999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.85,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.8999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 0.95,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0499999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.0999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.25,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.2999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.3499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": -0.12084219217300429,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 0.7,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 1.4,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.45,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5499999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.65,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.7999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.8499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 1.4,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.45,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.5,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.5499999999999998,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.5999999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.65,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.7,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.75,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.7999999999999998,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.8499999999999999,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.9,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 1.9499999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.05,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.0999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 1.4,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            0.8399999999999999,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 0.5791578078269957,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 2.0999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            1.5399999999999996,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 1.2791578078269954,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 1.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.45,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5499999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.5999999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.65,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.7999999999999998,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.8499999999999999,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 1.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 0.5791578078269957,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 1.4,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 2.0999999999999996,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.1499999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.2499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3999999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.4499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.4999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.5499999999999994,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.5999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.6499999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.6999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.7499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 2.0999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.1499999999999995,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.1999999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.2499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.3,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.3499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.3999999999999995,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.4499999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.4999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.5499999999999994,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.5999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.6499999999999995,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.6999999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.7499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.8,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 2.0999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            1.5399999999999996,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 1.2791578078269954,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 2.8,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            2.2399999999999998,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 1.9791578078269956,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 2.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.1499999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.2499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.3999999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.4499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.4999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.5499999999999994,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.5999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.6499999999999995,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.6999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.7499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 1.2791578078269954,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 2.0999999999999996,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 2.8,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.8499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.2499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.3499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.4499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 2.8,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.8499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.9,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 2.9499999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.05,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.0999999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.15,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.1999999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.2499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.3,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.3499999999999996,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.4,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.4499999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.5,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 2.8,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            2.2399999999999998,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 1.9791578078269956,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 3.5,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            2.94,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 2.6791578078269955,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 2.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.8499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 2.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.0999999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.1999999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.2499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.3,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.3499999999999996,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.4,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.4499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 1.9791578078269956,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 2.8,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 3.5,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.55,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.6,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.65,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.85,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.1,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 3.5,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.55,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.6,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.65,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.7,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.75,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.8,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.85,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.9,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 3.9499999999999997,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.05,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.1,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.15,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 3.5,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            2.94,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 2.6791578078269955,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            3.64,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 3.3791578078269957,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 3.5,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.55,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.6,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.65,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.7,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.75,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.8,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.85,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.9,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 3.9499999999999997,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.0,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.05,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.1,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.15,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 2.6791578078269955,
+        "y": -0.026755942031741142,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 3.5,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [
+        [
+          3.2,
+          0.0
+        ],
+        [
+          3.2,
+          -0.04999999999999982
+        ],
+        [
+          3.2,
+          -0.09999999999999987
+        ],
+        [
+          3.2,
+          -0.1499999999999999
+        ],
+        [
+          3.2,
+          -0.19999999999999996
+        ],
+        [
+          3.2,
+          -0.25
+        ],
+        [
+          3.2,
+          -0.2999999999999998
+        ],
+        [
+          3.2,
+          -0.34999999999999987
+        ],
+        [
+          3.25,
+          -0.3999999999999999
+        ],
+        [
+          3.25,
+          -0.44999999999999996
+        ],
+        [
+          3.25,
+          -0.5
+        ],
+        [
+          3.3000000000000007,
+          -0.5499999999999998
+        ],
+        [
+          3.3500000000000005,
+          -0.5999999999999999
+        ],
+        [
+          3.4000000000000004,
+          -0.6499999999999999
+        ],
+        [
+          3.45,
+          -0.6499999999999999
+        ],
+        [
+          3.5,
+          -0.7
+        ],
+        [
+          3.5500000000000007,
+          -0.7
+        ],
+        [
+          3.6000000000000005,
+          -0.7
+        ],
+        [
+          3.6500000000000004,
+          -0.7
+        ],
+        [
+          3.7,
+          -0.7
+        ],
+        [
+          3.75,
+          -0.7
+        ],
+        [
+          3.8000000000000007,
+          -0.7
+        ],
+        [
+          3.8500000000000005,
+          -0.7
+        ],
+        [
+          3.9000000000000004,
+          -0.7
+        ],
+        [
+          3.95,
+          -0.7
+        ],
+        [
+          4.0,
+          -0.7
+        ],
+        [
+          4.050000000000001,
+          -0.7
+        ],
+        [
+          4.1000000000000005,
+          -0.7
+        ],
+        [
+          4.15,
+          -0.7
+        ],
+        [
+          4.2,
+          -0.7
+        ]
+      ],
+      "box_poses": [],
+      "checks": {
+        "astar_connectivity_pass": true,
+        "box_q_exactly_fixed": true,
+        "certificate": {
+          "max_tracking_error_m": 0.08920371532440174,
+          "min_clearance_m": 0.016074045390754743,
+          "passed": true,
+          "reason": "",
+          "source": "MUJOCO_GEOMETRIC_PREFLIGHT_ONLY"
+        },
+        "clearance_positive_pass": true,
+        "cost_components": {
+          "base_path_length_m": 1.5535533905932737,
+          "lambda_R_m": 6.135,
+          "w_B": 1.0
+        },
+        "full_g1_replay_pass": true,
+        "lambda_changed": true,
+        "lazy_full_g1_replay_cache": true,
+        "previous_primitive_preserved": true,
+        "tracking_tube_pass": true
+      },
+      "collision_clearance_m": 0.016074045390754743,
+      "contact_frame": {
+        "source": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            3.64,
+            -0.026755942031741142
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 3.3791578078269957,
+            "y": -0.026755942031741142,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.228139279065304,
+            -0.2725
+          ],
+          "face": "right",
+          "normal_gap_m": 0.2602306267225821,
+          "normal_world_xy": [
+            0.0,
+            -1.0
+          ],
+          "relative_yaw_rad": 1.5361341573297977,
+          "robot_stance_target": {
+            "x": 4.228139279065304,
+            "y": -0.5327306267225822,
+            "yaw": 1.5361341573297977
+          },
+          "tangent_offset_m": 0.028139279065304074,
+          "tangent_world_xy": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "cost": 7.688553390593274,
+      "edge_id": "reposition_rear_to_right",
+      "edge_type": "REPOSITION",
+      "entry_condition": "source_push_settled_and_release_contact_clear",
+      "exit_condition": "target_base_route_complete_and_target_stance_reacquired",
+      "expected_next_phase": "NEXT_PUSH",
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.0,
+      "reference_se2": [
+        {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [
+        [
+          3.2,
+          0.0
+        ],
+        [
+          3.2,
+          -0.04999999999999982
+        ],
+        [
+          3.2,
+          -0.09999999999999987
+        ],
+        [
+          3.2,
+          -0.1499999999999999
+        ],
+        [
+          3.2,
+          -0.19999999999999996
+        ],
+        [
+          3.2,
+          -0.25
+        ],
+        [
+          3.2,
+          -0.2999999999999998
+        ],
+        [
+          3.2,
+          -0.34999999999999987
+        ],
+        [
+          3.25,
+          -0.3999999999999999
+        ],
+        [
+          3.25,
+          -0.44999999999999996
+        ],
+        [
+          3.25,
+          -0.5
+        ],
+        [
+          3.3000000000000007,
+          -0.5499999999999998
+        ],
+        [
+          3.3500000000000005,
+          -0.5999999999999999
+        ],
+        [
+          3.4000000000000004,
+          -0.6499999999999999
+        ],
+        [
+          3.45,
+          -0.6499999999999999
+        ],
+        [
+          3.5,
+          -0.7
+        ],
+        [
+          3.5500000000000007,
+          -0.7
+        ],
+        [
+          3.6000000000000005,
+          -0.7
+        ],
+        [
+          3.6500000000000004,
+          -0.7
+        ],
+        [
+          3.7,
+          -0.7
+        ],
+        [
+          3.75,
+          -0.7
+        ],
+        [
+          3.8000000000000007,
+          -0.7
+        ],
+        [
+          3.8500000000000005,
+          -0.7
+        ],
+        [
+          3.9000000000000004,
+          -0.7
+        ],
+        [
+          3.95,
+          -0.7
+        ],
+        [
+          4.0,
+          -0.7
+        ],
+        [
+          4.050000000000001,
+          -0.7
+        ],
+        [
+          4.1000000000000005,
+          -0.7
+        ],
+        [
+          4.15,
+          -0.7
+        ],
+        [
+          4.2,
+          -0.7
+        ]
+      ],
+      "robot_stance_target": {
+        "x": 4.228139279065304,
+        "y": -0.5327306267225822,
+        "yaw": 1.5361341573297977
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "right",
+      "target_q": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.049999999999999996,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.09999999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.15,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.19999999999999998,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.24999999999999994,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.3,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.35,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.39999999999999997,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.4499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.4999999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.5499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.6,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.6499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.1,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          0.0,
+          1.0
+        ],
+        "face": "right",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.049999999999999996,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.09999999999999999,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.15,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.19999999999999998,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.24999999999999994,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.3,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.35,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.39999999999999997,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.4499999999999999,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.4999999999999999,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.5499999999999999,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.6,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.6499999999999999,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.228139279065304,
+            -0.2725
+          ],
+          "face": "right",
+          "normal_gap_m": 0.2602306267225821,
+          "normal_world_xy": [
+            0.0,
+            -1.0
+          ],
+          "relative_yaw_rad": 1.5361341573297977,
+          "robot_stance_target": {
+            "x": 4.228139279065304,
+            "y": -0.5327306267225822,
+            "yaw": 1.5361341573297977
+          },
+          "tangent_offset_m": 0.028139279065304074,
+          "tangent_world_xy": [
+            1.0,
+            0.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.228139279065304,
+            0.42749999999999994
+          ],
+          "face": "right",
+          "normal_gap_m": 0.2602306267225821,
+          "normal_world_xy": [
+            0.0,
+            -1.0
+          ],
+          "relative_yaw_rad": 1.5361341573297977,
+          "robot_stance_target": {
+            "x": 4.228139279065304,
+            "y": 0.16726937327741775,
+            "yaw": 1.5361341573297977
+          },
+          "tangent_offset_m": 0.028139279065304074,
+          "tangent_world_xy": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "cost": 0.7999999999999999,
+      "curvature_m_inv": 0.0,
+      "edge_id": "right_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "right_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 4.2,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.049999999999999996,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.09999999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.15,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.19999999999999998,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.24999999999999994,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.3,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.35,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.39999999999999997,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.4499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.4999999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.5499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.6,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.6499999999999999,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 4.228139279065304,
+        "y": -0.5327306267225822,
+        "yaw": 1.5361341573297977
+      },
+      "source_face": "right",
+      "source_q": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "target_face": "right",
+      "target_q": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          4.15,
+          0.0
+        ],
+        [
+          4.1000000000000005,
+          0.0
+        ],
+        [
+          4.050000000000001,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          3.95,
+          0.0
+        ],
+        [
+          3.9000000000000004,
+          0.0
+        ],
+        [
+          3.8500000000000005,
+          0.0
+        ],
+        [
+          3.8000000000000007,
+          0.0
+        ],
+        [
+          3.75,
+          0.0
+        ],
+        [
+          3.7,
+          0.0
+        ],
+        [
+          3.6500000000000004,
+          0.0
+        ],
+        [
+          3.6000000000000005,
+          0.0
+        ],
+        [
+          3.5500000000000007,
+          0.0
+        ],
+        [
+          3.5,
+          0.0
+        ],
+        [
+          3.45,
+          0.050000000000000266
+        ],
+        [
+          3.4000000000000004,
+          0.050000000000000266
+        ],
+        [
+          3.3500000000000005,
+          0.10000000000000009
+        ],
+        [
+          3.3000000000000007,
+          0.1499999999999999
+        ],
+        [
+          3.25,
+          0.20000000000000018
+        ],
+        [
+          3.25,
+          0.25
+        ],
+        [
+          3.25,
+          0.30000000000000027
+        ],
+        [
+          3.2,
+          0.3500000000000001
+        ],
+        [
+          3.2,
+          0.40000000000000036
+        ],
+        [
+          3.2,
+          0.4500000000000002
+        ],
+        [
+          3.2,
+          0.5
+        ],
+        [
+          3.2,
+          0.5500000000000003
+        ],
+        [
+          3.2,
+          0.6000000000000001
+        ],
+        [
+          3.2,
+          0.6500000000000004
+        ],
+        [
+          3.2,
+          0.7000000000000002
+        ]
+      ],
+      "box_poses": [],
+      "checks": {
+        "astar_connectivity_pass": true,
+        "box_q_exactly_fixed": true,
+        "certificate": {
+          "max_tracking_error_m": 0.08920371532440174,
+          "min_clearance_m": 0.016074045390754688,
+          "passed": true,
+          "reason": "",
+          "source": "MUJOCO_GEOMETRIC_PREFLIGHT_ONLY"
+        },
+        "clearance_positive_pass": true,
+        "cost_components": {
+          "base_path_length_m": 1.5535533905932741,
+          "lambda_R_m": 6.135,
+          "w_B": 1.0
+        },
+        "full_g1_replay_pass": true,
+        "lambda_changed": true,
+        "lazy_full_g1_replay_cache": true,
+        "previous_primitive_preserved": true,
+        "tracking_tube_pass": true
+      },
+      "collision_clearance_m": 0.016074045390754688,
+      "contact_frame": {
+        "source": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.228139279065304,
+            0.42749999999999994
+          ],
+          "face": "right",
+          "normal_gap_m": 0.2602306267225821,
+          "normal_world_xy": [
+            0.0,
+            -1.0
+          ],
+          "relative_yaw_rad": 1.5361341573297977,
+          "robot_stance_target": {
+            "x": 4.228139279065304,
+            "y": 0.16726937327741775,
+            "yaw": 1.5361341573297977
+          },
+          "tangent_offset_m": 0.028139279065304074,
+          "tangent_world_xy": [
+            1.0,
+            0.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            3.64,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 3.3791578078269957,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 7.688553390593274,
+      "edge_id": "reposition_right_to_rear",
+      "edge_type": "REPOSITION",
+      "entry_condition": "source_push_settled_and_release_contact_clear",
+      "exit_condition": "target_base_route_complete_and_target_stance_reacquired",
+      "expected_next_phase": "NEXT_PUSH",
+      "primitive_family": "right_straight",
+      "reference_length_m": 0.0,
+      "reference_se2": [
+        {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [
+        [
+          4.2,
+          0.0
+        ],
+        [
+          4.15,
+          0.0
+        ],
+        [
+          4.1000000000000005,
+          0.0
+        ],
+        [
+          4.050000000000001,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          3.95,
+          0.0
+        ],
+        [
+          3.9000000000000004,
+          0.0
+        ],
+        [
+          3.8500000000000005,
+          0.0
+        ],
+        [
+          3.8000000000000007,
+          0.0
+        ],
+        [
+          3.75,
+          0.0
+        ],
+        [
+          3.7,
+          0.0
+        ],
+        [
+          3.6500000000000004,
+          0.0
+        ],
+        [
+          3.6000000000000005,
+          0.0
+        ],
+        [
+          3.5500000000000007,
+          0.0
+        ],
+        [
+          3.5,
+          0.0
+        ],
+        [
+          3.45,
+          0.050000000000000266
+        ],
+        [
+          3.4000000000000004,
+          0.050000000000000266
+        ],
+        [
+          3.3500000000000005,
+          0.10000000000000009
+        ],
+        [
+          3.3000000000000007,
+          0.1499999999999999
+        ],
+        [
+          3.25,
+          0.20000000000000018
+        ],
+        [
+          3.25,
+          0.25
+        ],
+        [
+          3.25,
+          0.30000000000000027
+        ],
+        [
+          3.2,
+          0.3500000000000001
+        ],
+        [
+          3.2,
+          0.40000000000000036
+        ],
+        [
+          3.2,
+          0.4500000000000002
+        ],
+        [
+          3.2,
+          0.5
+        ],
+        [
+          3.2,
+          0.5500000000000003
+        ],
+        [
+          3.2,
+          0.6000000000000001
+        ],
+        [
+          3.2,
+          0.6500000000000004
+        ],
+        [
+          3.2,
+          0.7000000000000002
+        ]
+      ],
+      "robot_stance_target": {
+        "x": 3.3791578078269957,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "right",
+      "source_q": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      }
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.3,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.45,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.5,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.55,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.7,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.75,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.8,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.85,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.1,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.25,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.3,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.3500000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.4,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.45,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.5,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.55,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.65,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.7,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.75,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.8,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.85,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.9,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 4.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            3.64,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 3.3791578078269957,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 4.9,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.34,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 4.079157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7999999999999999,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 4.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.3,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.45,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.5,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.55,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.7,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.75,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.8,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.85,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 3.3791578078269957,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 4.9,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.95,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.0,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.45,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.5,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.550000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 4.9,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 4.95,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.0,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.050000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.1000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.15,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.25,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.300000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.3500000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.4,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.45,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.5,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.550000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 4.9,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            4.34,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 4.079157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 5.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            5.040000000000001,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 4.779157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 4.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 4.95,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.0,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.45,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.5,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.550000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 4.079157807826996,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 4.9,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 5.6000000000000005,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.7,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.750000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.800000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.8500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.95,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 5.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.65,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.7,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.750000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.800000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.8500000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.9,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 5.95,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.000000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.050000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.1000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.15,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.25,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.300000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 5.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            5.040000000000001,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 4.779157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 6.300000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            5.74,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 5.479157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 5.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.7,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.750000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.800000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.8500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 5.95,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.25,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 4.779157807826996,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 5.6000000000000005,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 6.300000000000001,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.450000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.500000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.550000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.700000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.750000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.800000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.8500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.950000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.7,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.7,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 6.300000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.3500000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.4,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.450000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.500000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.550000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.6000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.65,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.700000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.750000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.800000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.8500000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.9,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 6.950000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.000000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 15,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": false
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 6.300000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            5.74,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 5.479157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 7.000000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            6.440000000000001,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 6.179157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.7,
+      "curvature_m_inv": 0.0,
+      "edge_id": "rear_straight_L0.70",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.7,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.7,
+      "reference_se2": [
+        {
+          "x": 6.300000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.3500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.4,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.450000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.500000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.550000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.6000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.65,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.700000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.750000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.800000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.8500000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.9,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 6.950000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 5.479157807826996,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 6.300000000000001,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 7.000000000000001,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": false
+    },
+    {
+      "base_path_xy": [],
+      "box_poses": [
+        {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.025,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.075000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.125,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.175000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.2,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "checks": {
+        "L_m": 0.1999999999999993,
+        "box_footprint_collision_pass": true,
+        "complete_intermediate_path_checked": true,
+        "cost_components": {
+          "primitive_switch_cost_m": 0.0,
+          "spatial_base_cost_m": 0.1999999999999993,
+          "turn_cost_m": 0.0
+        },
+        "direction_local": [
+          1.0,
+          0.0
+        ],
+        "face": "rear",
+        "kappa_m_inv": 0.0,
+        "lambda_unchanged": true,
+        "q_goal": {
+          "x": 7.2,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "q_ref": [
+          {
+            "x": 7.000000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.025,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.050000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.075000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.1000000000000005,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.125,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.15,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.175000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          {
+            "x": 7.2,
+            "y": 0.7,
+            "yaw": 0.0
+          }
+        ],
+        "q_start": {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        "stance_sample_count": 9,
+        "stance_validity_pass": true,
+        "terminal_goal_connector": true
+      },
+      "collision_clearance_m": null,
+      "contact_frame": {
+        "push_direction_local": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "box_pose_se2": {
+            "x": 7.000000000000001,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            6.440000000000001,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 6.179157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        },
+        "target": {
+          "box_pose_se2": {
+            "x": 7.2,
+            "y": 0.7,
+            "yaw": 0.0
+          },
+          "contact_center_world_xy": [
+            6.640000000000001,
+            0.6732440579682588
+          ],
+          "face": "rear",
+          "normal_gap_m": 0.2608421921730042,
+          "normal_world_xy": [
+            -1.0,
+            0.0
+          ],
+          "relative_yaw_rad": -0.029198371083235086,
+          "robot_stance_target": {
+            "x": 6.379157807826996,
+            "y": 0.6732440579682588,
+            "yaw": -0.02919837108323531
+          },
+          "tangent_offset_m": -0.026755942031741142,
+          "tangent_world_xy": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "cost": 0.1999999999999993,
+      "curvature_m_inv": 0.0,
+      "edge_id": "TERMINAL_GOAL_CONNECTOR_rear_straight_0.200000",
+      "edge_type": "PUSH",
+      "entry_condition": "box_pose_within_start_tolerance_and_stance_valid",
+      "exit_condition": "target_reference_reached_and_stop_settle_passed",
+      "expected_next_phase": "STOP_SETTLE",
+      "length_m": 0.1999999999999993,
+      "primitive_family": "rear_straight",
+      "reference_length_m": 0.1999999999999993,
+      "reference_se2": [
+        {
+          "x": 7.000000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.025,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.050000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.075000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.1000000000000005,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.125,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.15,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.175000000000001,
+          "y": 0.7,
+          "yaw": 0.0
+        },
+        {
+          "x": 7.2,
+          "y": 0.7,
+          "yaw": 0.0
+        }
+      ],
+      "reposition_route": [],
+      "robot_stance_target": {
+        "x": 6.179157807826996,
+        "y": 0.6732440579682588,
+        "yaw": -0.02919837108323531
+      },
+      "source_face": "rear",
+      "source_q": {
+        "x": 7.000000000000001,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "target_face": "rear",
+      "target_q": {
+        "x": 7.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "terminal": true
+    }
+  ],
+  "planner_summary": {
+    "attempted_push": 192,
+    "attempted_reposition": 96,
+    "closed_states": 25,
+    "expanded_nodes": 25,
+    "final_box_se2": {
+      "x": 7.2,
+      "y": 0.7,
+      "yaw": 0.0
+    },
+    "generated_push": 45,
+    "generated_reposition": 49,
+    "generated_successors": 89,
+    "generated_terminal_connectors": 1,
+    "initial_template_mode": "FIXED_INITIAL_TEMPLATE",
+    "lazy_reposition_validation": true,
+    "number_of_push_edges": 12,
+    "number_of_template_switches": 2,
+    "passed": true,
+    "path_cost_m_equivalent": 23.477106781186546,
+    "plan_success": true,
+    "push_face_sequence": [
+      "rear",
+      "right",
+      "rear"
+    ],
+    "reposition_cache_hits": 0,
+    "reposition_cache_misses": 2,
+    "weighted_astar_weight": 20.0
+  },
+  "push_segments": [
+    {
+      "edge_id": "segment_00_rear",
+      "edge_lengths_m": [
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ],
+      "family": "rear_straight",
+      "family_id": 0,
+      "goal_se2": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "kappa_m_inv": 0.0,
+      "length_m": 4.2,
+      "rolling_boundaries_m": [
+        0.7,
+        1.4,
+        2.0999999999999996,
+        2.8,
+        3.5,
+        4.2
+      ],
+      "start_se2": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "tangent": [
+        1.0,
+        0.0
+      ],
+      "template": "rear"
+    },
+    {
+      "edge_id": "segment_01_right",
+      "edge_lengths_m": [
+        0.7
+      ],
+      "family": "right_straight",
+      "family_id": 4,
+      "goal_se2": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "kappa_m_inv": 0.0,
+      "length_m": 0.7,
+      "rolling_boundaries_m": [
+        0.7
+      ],
+      "start_se2": {
+        "x": 4.2,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "tangent": [
+        0.0,
+        1.0
+      ],
+      "template": "right"
+    },
+    {
+      "edge_id": "segment_02_rear",
+      "edge_lengths_m": [
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.1999999999999993
+      ],
+      "family": "rear_straight",
+      "family_id": 0,
+      "goal_se2": {
+        "x": 7.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "kappa_m_inv": 0.0,
+      "length_m": 2.999999999999999,
+      "rolling_boundaries_m": [
+        0.7,
+        1.4,
+        2.0999999999999996,
+        2.8,
+        2.999999999999999
+      ],
+      "start_se2": {
+        "x": 4.2,
+        "y": 0.7,
+        "yaw": 0.0
+      },
+      "tangent": [
+        1.0,
+        0.0
+      ],
+      "template": "rear"
+    }
+  ],
+  "scene": {
+    "design_frozen_before_search": true,
+    "goal_box_se2": [
+      7.2,
+      0.7,
+      0.0
+    ],
+    "initial_base_xy": null,
+    "initial_template": "rear",
+    "initial_template_mode": "FIXED_INITIAL_TEMPLATE",
+    "obstacles": [
+      {
+        "center_xy_m": [
+          5.15,
+          -1.5
+        ],
+        "name": "door_wall_lower",
+        "size_xy_m": [
+          0.3,
+          3.0
+        ]
+      },
+      {
+        "center_xy_m": [
+          5.15,
+          2.7
+        ],
+        "name": "door_wall_upper",
+        "size_xy_m": [
+          0.3,
+          2.6
+        ]
+      },
+      {
+        "center_xy_m": [
+          1.8,
+          -0.75
+        ],
+        "name": "fig3_lower_shelf",
+        "size_xy_m": [
+          1.8,
+          0.45
+        ]
+      }
+    ],
+    "scene_id": "FIG3_PHYSICAL_ACCESS_AWARE",
+    "scientific_role": "box-first path is free but late required stance is invalid; P1 checks stance during search",
+    "start_box_se2": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scene_id": "FIG3_PHYSICAL_ACCESS_AWARE",
+  "schema": "FIG3_FIG4_ACCESS_AWARE_EXECUTION_PLAN_NEW_BOX.v1",
+  "task_contract": {
+    "goal_box_se2": [
+      7.2,
+      0.7,
+      0.0
+    ],
+    "requested_face_sequence": [
+      "rear",
+      "right",
+      "rear"
+    ],
+    "requested_push_lengths_m": [
+      4.2,
+      0.7,
+      3.0
+    ],
+    "task_position_tolerance_m": 0.15
+  },
+  "template_derivation": {
+    "new_geometry_m": [
+      1.12,
+      0.545,
+      0.97
+    ],
+    "normal_gap_by_face_m": {
+      "front": 0.2608421921730042,
+      "left": 0.2602306267225821,
+      "rear": 0.2608421921730042,
+      "right": 0.2602306267225821
+    },
+    "old_geometry_m": [
+      1.4,
+      0.7,
+      0.8
+    ],
+    "relative_yaw_by_face_rad": {
+      "front": -3.112394282506558,
+      "left": -1.5361341573297977,
+      "rear": -0.029198371083235086,
+      "right": 1.5361341573297977
+    },
+    "source": "MEASURED_OLD_TEMPLATE_CLEARANCE_REAPPLIED_TO_NEW_HALF_EXTENTS",
+    "tangent_offset_by_face_m": {
+      "front": -0.026755942031741142,
+      "left": 0.028139279065304074,
+      "rear": -0.026755942031741142,
+      "right": 0.028139279065304074
+    }
+  }
+}

@@ -1,0 +1,47 @@
+schema: G1_F3_HARDWARE_CONFIG.v2
+mode: MOCK
+enable_real_hardware: false
+publish_lowcmd: false
+release_motion_service: false
+
+uwb_provider: MOCK
+uwb_protocol: NODE_FRAME1_OR_ANCHOR_FRAME0
+uwb_receiver_mode: SINGLE_RECEIVER_MULTI_NODE
+serial_device: ""
+uwb_baudrate: 921600
+uwb_timeout_s: 0.10
+uwb_timestamp_scale_s: 0.001
+robot_tag_id: 101
+box_tag_ids: [201, 202]
+uwb_to_world_translation_m: [0.0, 0.0, 0.0]
+uwb_to_world_yaw_rad: 0.0
+robot_tag_offset_root_m: [0.0, 0.0, 0.0]
+box_tag_offsets_local_m:
+  "201": [-0.28, 0.0, 0.0]
+  "202": [0.28, 0.0, 0.0]
+max_tag_age_s: 0.20
+
+network_interface: ""
+robot_ip: ""
+dds_domain: 0
+robot_root_frame: ROBOT_ROOT
+box_frame: BOX_GEOMETRIC_CENTER
+world_frame: WORLD
+g1_readonly_provider: SDK2_LOWSTATE
+sdk2_bridge_command: []
+sensor_stack: UWB_LINKTRACK_PLUS_G1_IMU_LOWSTATE
+
+safety:
+  real_mode_authorized: false
+  lowcmd_published: false
+  motion_service_released: false
+  external_stop_latched: true
+
+notes:
+  - MOCK is the only permitted mode in package self-check.
+  - Replace only site-dependent values after laboratory review.
+  - One receiver may report all three configured tags in NodeFrame1 or AnchorFrame0.
+  - Robot yaw is supplied by the G1 IMU; one UWB tag does not measure yaw.
+  - robot_tag_offset_root_m is the measured UWB-tag position expressed in ROBOT_ROOT.
+  - The MOCK zero offset is a placeholder; fill the laboratory measurement before live Shadow mode.
+  - No serial port, DDS participant, network socket, or motor output is opened by mock tools.

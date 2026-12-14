@@ -1,0 +1,15 @@
+{
+  "schema": "G1_F3_PLAN_PROVENANCE.v1",
+  "task_contract": {
+    "goal_box_se2": [7.2, 0.7, 0.0],
+    "requested_face_sequence": ["rear", "right", "rear"],
+    "requested_push_lengths_m": [4.2, 0.7, 3.0],
+    "task_position_tolerance_m": 0.15
+  },
+  "planner_source_sha256": "553d398b90b324fa2c7ba12490004497c5b4f209a3ccd48f19784e065728b910",
+  "portable_plan_sha256": "9d0215891ef0ecc413cf03d0553906715b900582d4f7d5da87c722b2e79c2aa5",
+  "push_edge_count": 12,
+  "reposition_count": 2,
+  "plan_success": true,
+  "source_machine_paths_removed": true
+}

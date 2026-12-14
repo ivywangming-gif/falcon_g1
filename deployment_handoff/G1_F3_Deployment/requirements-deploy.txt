@@ -1,0 +1,6 @@
+# Frozen inference and hardware-interface dependencies (CPU deployment).
+numpy==1.26.0
+onnxruntime==1.23.2
+PyYAML==6.0.2
+torch==2.7.0
+pyserial==3.5

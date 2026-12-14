@@ -1,0 +1,52 @@
+{
+  "schema": "NOOPLOOP_LINKTRACK_PROTOCOL_MANIFEST.v1",
+  "source_repository": "https://github.com/nooploop-dev/nlink_parser",
+  "source_commit": "77a3238a5b73e7545a032570606492e2b7642b78",
+  "source_files": [
+    "src/utils/nlink_unpack/nlink_linktrack_nodeframe1.c",
+    "src/utils/nlink_unpack/nlink_linktrack_anchorframe0.c",
+    "src/utils/nlink_unpack/nlink_linktrack_nodeframe2.c"
+  ],
+  "serial_defaults": {
+    "baudrate": 921600,
+    "timestamp_scale_s": 0.001,
+    "position_scale_m_per_count": 0.001,
+    "voltage_scale_v_per_count": 0.001
+  },
+  "frames": {
+    "NODE_FRAME1": {
+      "function": "0x03",
+      "length": "uint16_le bytes 2:4 including checksum",
+      "fixed_part_bytes": 27,
+      "node_record_bytes": 18,
+      "node_record": "role:u8, id:u8, pos_3d:sint24_le[3], reserved:u8[9]",
+      "valid_node_count_byte": 26,
+      "checksum": "sum of bytes before final byte modulo 256"
+    },
+    "ANCHOR_FRAME0": {
+      "function": "0x00",
+      "fixed_length_bytes": 896,
+      "tail_byte": "0xee",
+      "node_record_bytes": 27,
+      "node_record": "id:u8, role:u8, pos_3d:sint24_le[3], distance:uint16_le[8]",
+      "node_records": 30,
+      "system_time_offset": 889,
+      "receiver_id_offset": 893,
+      "receiver_role_offset": 894
+    },
+    "NODE_FRAME2": {
+      "function": "0x04",
+      "fixed_length_bytes": 119,
+      "position_scale_m_per_count": 0.001,
+      "velocity_scale_mps_per_count": 0.0001,
+      "checksum": "sum of bytes before final byte modulo 256"
+    }
+  },
+  "aggregation": {
+    "receiver_mode": "one serial receiver, three configured tags",
+    "box_state": "two rigidly mounted box tags -> center, yaw, velocity, yaw rate",
+    "robot_state": "one robot tag -> position and velocity; yaw comes from G1 IMU",
+    "world_calibration": "yaw plus translation configured on site",
+    "real_hardware_test": "NOT_RUN"
+  }
+}

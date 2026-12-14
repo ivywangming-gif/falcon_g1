@@ -1,0 +1,32 @@
+{
+  "schema": "G1_SDK2_READONLY_IPC_CONTRACT.v1",
+  "magic": "G1S2",
+  "version": 1,
+  "header": "little-endian magic[4], version:u32, message_type:u32, payload_bytes:u32",
+  "state_message_type": 1,
+  "command_message_type": 2,
+  "state_payload_bytes": 408,
+  "command_payload_bytes": 582,
+  "state_fields": [
+    "q:f32[29]",
+    "dq:f32[29]",
+    "tau_est:f32[29]",
+    "imu_quaternion_wxyz:f32[4]",
+    "imu_gyroscope:f32[3]",
+    "imu_accelerometer:f32[3]",
+    "imu_rpy:f32[3]",
+    "tick_ms:u32",
+    "mode_machine:u8",
+    "mode_pr:u8",
+    "crc_valid:u8",
+    "finite:u8"
+  ],
+  "readonly_process": {
+    "command": "g1_sdk2_bridge_stdio --live-readonly",
+    "stdout": "state frames only",
+    "stdin": "unused by g1_readonly_monitor.py",
+    "lowcmd_published": false,
+    "motion_service_released": false
+  },
+  "official_sdk2_source": "manifests/unitree_sdk2_provenance.json"
+}

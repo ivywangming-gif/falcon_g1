@@ -1,0 +1,29 @@
+{
+  "schema": "G1_F3_3M_DEMO_TASK_RESULT.v1",
+  "task": "Rear 4.2m -> Q1 -> Right 0.7m -> Q2 -> Rear 3.0m",
+  "goal_box_xy_m": [
+    7.2,
+    0.7
+  ],
+  "push_segments_completed": 3,
+  "reposition_segments_completed": 2,
+  "box_and_robot_cleared_door": true,
+  "final_box_position_error_m": 0.08519553231436469,
+  "unsafe_collision_occurred": false,
+  "fall_occurred": false,
+  "forbidden_body_contact": false,
+  "final_stop_status": "PASS",
+  "demo_task_status": "PASS",
+  "strict_path_status": "FAIL_HISTORICAL_0.08M_CROSS_TRACK_GATE",
+  "strict_path_is_preserved": true,
+  "physics_rerun": true,
+  "evaluation_recomputed_without_physics_rerun": true,
+  "raw_separation_any_phase": true,
+  "active_push_separation": false,
+  "policy_weights_changed": "NO",
+  "pd_gains_changed": "NO",
+  "full_d1_changed": "NO",
+  "real_g1_low_cmd_sent": "NO",
+  "video_bundle_external_to_package": true,
+  "video_bundle_run": "G1_F3_OFFLINE_DEPLOYMENT_PREP_V1_20261110T102220+0800/videos/f3_3m_demo_final"
+}

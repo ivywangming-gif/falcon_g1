@@ -1,0 +1,89 @@
+{
+  "schema": "PHYSICAL_INTERACTION_TEMPLATES_DEPLOYMENT.v1",
+  "source": "validated Z/Figure-3 measured physical template medians; no arbitrary d_B",
+  "box_center_origin": "geometric center",
+  "templates": {
+    "rear": {
+      "robot_root_relative_box_xy_m": [
+        -0.9608421921730042,
+        -0.026755942031741142
+      ],
+      "normal_gap_m": 0.2608421921730042,
+      "tangent_offset_m": -0.026755942031741142,
+      "relative_yaw_rad": -0.029198371083235086,
+      "pre_attach_offset_m": 0.16,
+      "engage_direction_box_frame": [
+        1.0,
+        0.0
+      ],
+      "valid_tolerance": {
+        "normal_m": 0.15,
+        "tangent_m": 0.08,
+        "yaw_rad": 0.20943951023931956
+      }
+    },
+    "front": {
+      "robot_root_relative_box_xy_m": [
+        0.9608421032918844,
+        0.02675604444745863
+      ],
+      "normal_gap_m": 0.2608421032918844,
+      "tangent_offset_m": -0.02675604444745863,
+      "relative_yaw_rad": 3.108993660658598,
+      "pre_attach_offset_m": 0.16,
+      "engage_direction_box_frame": [
+        -1.0,
+        0.0
+      ],
+      "valid_tolerance": {
+        "normal_m": 0.15,
+        "tangent_m": 0.08,
+        "yaw_rad": 0.20943951023931956
+      }
+    },
+    "right": {
+      "robot_root_relative_box_xy_m": [
+        0.028139279065304074,
+        -0.6102306267225821
+      ],
+      "normal_gap_m": 0.2602306267225821,
+      "tangent_offset_m": 0.028139279065304074,
+      "relative_yaw_rad": 1.5361341573297977,
+      "pre_attach_offset_m": 0.16,
+      "engage_direction_box_frame": [
+        0.0,
+        1.0
+      ],
+      "valid_tolerance": {
+        "normal_m": 0.15,
+        "tangent_m": 0.08,
+        "yaw_rad": 0.20943951023931956
+      }
+    },
+    "left": {
+      "robot_root_relative_box_xy_m": [
+        -0.030535778895835655,
+        0.611183042217609
+      ],
+      "normal_gap_m": 0.261183042217609,
+      "tangent_offset_m": 0.030535778895835655,
+      "relative_yaw_rad": -1.5999254491180182,
+      "pre_attach_offset_m": 0.16,
+      "engage_direction_box_frame": [
+        0.0,
+        -1.0
+      ],
+      "valid_tolerance": {
+        "normal_m": 0.15,
+        "tangent_m": 0.08,
+        "yaw_rad": 0.20943951023931956
+      }
+    }
+  },
+  "frozen": {
+    "no_ik": true,
+    "no_dynamic_upper_body_residual": true,
+    "no_q_upper_change": true,
+    "template_switch_semantics": "settle -> release -> A* robot-only transit -> pre-attach -> engage -> resume PUSH"
+  }
+}

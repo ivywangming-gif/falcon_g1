@@ -1,0 +1,19 @@
+{
+  "schema": "G1_FALCON_JOINT_ORDER_AUDIT.v1",
+  "status": "RESOLVED_BY_EXPLICIT_NAME_CONTRACT",
+  "policy_and_default_vector_order": [
+    "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint",
+    "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint",
+    "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint", "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"
+  ],
+  "unitree_sdk2_g1_motor_order": "same 29-DoF pitch/roll/yaw policy order; verified against official G1JointIndex source",
+  "policy_to_sdk2_motor_permutation": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+  "copied_falcon_yaml_text_order": "left/right hip yaw, roll, pitch; retained byte-for-byte but not used as an unnamed runtime positional contract",
+  "resolution": "FALCON model/default/KP/KD vectors and official SDK2 motor indices use pitch, roll, yaw; deployment contract maps by the explicit policy names and identity motor indices",
+  "source_evidence": [
+    {"source": "official FALCON sim2real/config/g1/g1_29dof_falcon.yaml", "fields": "MOTOR2JOINT, JOINT2MOTOR, DEFAULT_DOF_ANGLES, MOTOR_KP, MOTOR_KD", "role": "model runtime vectors and identity motor mapping"},
+    {"source": "official FALCON training robot g1_29dof_waist_fakehand.yaml", "fields": "policy joint/default order", "role": "authoritative policy vector order"},
+    {"source": "official Unitree SDK2 unitree_sdk2_python/example/g1/low_level/g1_low_level_example.py", "fields": "G1JointIndex", "role": "29-DoF SDK motor indices"}
+  ],
+  "no_silent_substitution": true
+}

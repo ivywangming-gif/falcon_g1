@@ -1,0 +1,290 @@
+{
+  "schema": "G1_F3_DEPLOYMENT_SELF_CHECK.v3",
+  "pass": true,
+  "checks": {
+    "required_files": {
+      "missing": [],
+      "pass": true
+    },
+    "hardware_disarmed": {
+      "mode": "MOCK",
+      "enable_real_hardware": false,
+      "publish_lowcmd": false,
+      "real_mode_authorized": false,
+      "pass": true
+    },
+    "motor_output_default_disabled": {
+      "publish_lowcmd": false,
+      "real_mode_authorized": false,
+      "compile_time_default": "G1_ENABLE_LOWCMD_PUBLISH=OFF",
+      "pass": true
+    },
+    "lab_templates": {
+      "config_schema": "G1_F3_LAB_HARDWARE_CONFIG.v1",
+      "profile_schema": "G1_HARDWARE_PROFILE.v2",
+      "lowcmd_disabled": true,
+      "pending_site_values_explicit": true,
+      "pass": true
+    },
+    "hardware_profile": {
+      "schema": "G1_HARDWARE_PROFILE.v2",
+      "robot_localization_provider": "UWB_ROBOT_TAG_PLUS_G1_IMU",
+      "box_tracker_provider": "NOOPLOOP_LINKTRACK_TWO_TAG",
+      "readonly_monitor_only": true,
+      "pass": true
+    },
+    "active_hardware_config_has_no_legacy_provider": {
+      "forbidden_tokens": [],
+      "pass": true
+    },
+    "q_upper": {
+      "dimension": 14,
+      "sha256_field": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+      "source_max_abs_error_rad": 0.0,
+      "joint_order": "official FALCON g1_29dof order indices 15:29",
+      "pass": true
+    },
+    "f3_plan": {
+      "target": [
+        7.2,
+        0.7,
+        0.0
+      ],
+      "requested_lengths_m": [
+        4.2,
+        0.7,
+        3.0
+      ],
+      "endpoint_tolerance_m": 0.15,
+      "face_sequence": [
+        "rear",
+        "right",
+        "rear"
+      ],
+      "push_edge_count": 12,
+      "reposition_count": 2,
+      "pass": true
+    },
+    "evaluation_profiles": {
+      "strict_cross_track_m": 0.08,
+      "demo_warning_cross_track_m": 0.08,
+      "demo_edge_cross_track_m": 0.15,
+      "demo_endpoint_tolerance_m": 0.15,
+      "pass": true
+    },
+    "c4_checkpoint": {
+      "update": 3100,
+      "pass": true
+    },
+    "falcon_shape": {
+      "input": [
+        1,
+        575
+      ],
+      "output": [
+        1,
+        29
+      ],
+      "pass": true
+    },
+    "uwb_protocol_mock": {
+      "status": "PASS_INTERFACE_ONLY",
+      "supported_protocols": [
+        "NODE_FRAME1",
+        "ANCHOR_FRAME0",
+        "NODE_FRAME2"
+      ],
+      "frame_header": [
+        85,
+        4
+      ],
+      "decoded_tag_id": 7,
+      "decoded_timestamp_s": 1.234,
+      "decoded_position_m": [
+        1.0,
+        -2.0,
+        3.0
+      ],
+      "decoded_velocity_mps": [
+        1.0,
+        -2.0,
+        3.0
+      ],
+      "stream_chunked_decode_count": 1,
+      "nodeframe1_nodes": 3,
+      "anchorframe0_nodes": 3,
+      "aggregated_box_center_m": [
+        4.0,
+        5.0,
+        0.0
+      ],
+      "aggregated_box_yaw_rad": 0.30139137684617756,
+      "robot_yaw_source": "explicit_G1_IMU_argument_in_real_mode",
+      "real_serial_test": "NOT_RUN"
+    },
+    "published_entrypoints_import": {
+      "imported": [
+        "replay",
+        "uwb_monitor",
+        "g1_readonly_monitor",
+        "shadow",
+        "straight_walk_shadow",
+        "p_control_shadow",
+        "f3_supervisor_shadow"
+      ],
+      "pass": true
+    },
+    "portable_paths": {
+      "absolute_path_files": [],
+      "pass": true
+    },
+    "model_hashes": {
+      "c4_checkpoint_3100": "1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71",
+      "falcon_g1_29dof": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "q_upper_runtime": "453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c",
+      "q_upper_source": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+      "planner": "9d0215891ef0ecc413cf03d0553906715b900582d4f7d5da87c722b2e79c2aa5"
+    },
+    "root_frame_transform": {
+      "status": "PASS_INTERFACE_ONLY",
+      "offset_root_m": [
+        0.2,
+        -0.1,
+        0.3
+      ],
+      "position_error_m": 1.1102230246251565e-16,
+      "velocity_error_mps": 0.0,
+      "tag_is_not_root": true,
+      "pass": true
+    },
+    "sdk2_mock_interface": {
+      "status": "PASS_INTERFACE_ONLY",
+      "roundtrip_bytes": 424,
+      "joint_count": 29,
+      "mode_machine": 5,
+      "mode_pr": 0,
+      "crc_valid": true,
+      "duplicate_rejected": true,
+      "freshness": {
+        "received": 2,
+        "accepted": 1,
+        "duplicates": 1,
+        "out_of_order": 0,
+        "invalid": 0,
+        "estimated_dropped": 0,
+        "last_sequence": 20,
+        "last_timestamp_s": 0.02,
+        "first_timestamp_s": 0.02,
+        "effective_rate_hz": 0.0,
+        "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+      },
+      "lowcmd_published": false,
+      "real_lowstate_test": "NOT_RUN",
+      "pass": true
+    },
+    "shadow_regression": {
+      "status": "PASS_INTERFACE_ONLY",
+      "pass": true,
+      "statuses": {
+        "c4_falcon_shadow": "PASS_INTERFACE_ONLY",
+        "fault_stop_shadow": "PASS_FAULT_STOP",
+        "falcon_walk_shadow": "PASS_INTERFACE_ONLY",
+        "p_control_shadow": "PASS_INTERFACE_ONLY",
+        "f3_supervisor_shadow": "PASS_INTERFACE_ONLY"
+      },
+      "c4_falcon_shadow": {
+        "status": "PASS_INTERFACE_ONLY",
+        "samples_processed": 8,
+        "source_stats": {
+          "lowstate": {
+            "received": 8,
+            "accepted": 8,
+            "duplicates": 0,
+            "out_of_order": 0,
+            "invalid": 0,
+            "estimated_dropped": 0,
+            "last_sequence": 160,
+            "last_timestamp_s": 0.16,
+            "first_timestamp_s": 0.02,
+            "effective_rate_hz": 49.99999999999999,
+            "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+          },
+          "uwb": {
+            "received": 8,
+            "accepted": 8,
+            "duplicates": 0,
+            "out_of_order": 0,
+            "invalid": 0,
+            "estimated_dropped": 0,
+            "last_sequence": null,
+            "last_timestamp_s": 0.16,
+            "first_timestamp_s": 0.02,
+            "effective_rate_hz": 49.99999999999999,
+            "freshness_contract": "strictly increasing source sequence/timestamp; duplicates rejected"
+          },
+          "samples_inferred": 8,
+          "fault_latched": false,
+          "fault_reason": "NONE",
+          "lowcmd_published": false
+        },
+        "observation_contract": {
+          "c4_dim": 320,
+          "c4_history": [
+            10,
+            32
+          ],
+          "falcon_dim": 575,
+          "falcon_history": [
+            5,
+            115
+          ],
+          "contact_slots": "D-zero before normalizer"
+        },
+        "lowcmd_published": false
+      },
+      "fault_stop_shadow": {
+        "status": "PASS_FAULT_STOP",
+        "safe_stop_rows": 1,
+        "lowcmd_published": false
+      },
+      "falcon_walk_shadow": {
+        "status": "PASS_INTERFACE_ONLY",
+        "ticks": 8,
+        "lowcmd_published": false
+      },
+      "p_control_shadow": {
+        "status": "PASS_INTERFACE_ONLY",
+        "phase_after_reacquire": "PUSH",
+        "lowcmd_published": false
+      },
+      "f3_supervisor_shadow": {
+        "status": "PASS_INTERFACE_ONLY",
+        "push_segments": 3,
+        "reposition_segments": 2,
+        "full_f3_physics_replay": "NOT_RUN",
+        "lowcmd_published": false
+      },
+      "hardware": {
+        "uwb": "MOCK_ONLY",
+        "g1": "MOCK_ONLY",
+        "real_tests": "NOT_RUN"
+      }
+    },
+    "sdk2_provenance": {
+      "commit_sha": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+      "required_build_revision": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+      "official_revision_recorded": true,
+      "external_source_not_embedded": true,
+      "pass": true
+    },
+    "LOWCMD_PUBLISHED": false,
+    "OFFLINE_PACKAGE_PASS": true,
+    "UWB_HARDWARE_TEST": "NOT_RUN",
+    "G1_READONLY_TEST": "NOT_RUN",
+    "REAL_MOTOR_TEST": "NOT_RUN"
+  },
+  "OFFLINE_PACKAGE_PASS": "YES",
+  "UWB_HARDWARE_TEST": "NOT_RUN",
+  "G1_READONLY_TEST": "NOT_RUN",
+  "REAL_MOTOR_TEST": "NOT_RUN"
+}

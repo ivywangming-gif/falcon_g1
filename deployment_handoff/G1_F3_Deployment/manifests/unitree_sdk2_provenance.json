@@ -1,0 +1,23 @@
+{
+  "schema": "UNITREE_SDK2_PROVENANCE.v1",
+  "repository": "https://github.com/unitreerobotics/unitree_sdk2",
+  "ref": "main",
+  "commit_sha": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+  "retrieved_utc": "2026-11-10",
+  "immutable_source_url": "https://codeload.github.com/unitreerobotics/unitree_sdk2/tar.gz/aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+  "required_build_revision": "aaf69cb56c9d5ed63d8b284008ec3a8ab999bec1",
+  "build_ref": "main at the recorded commit; the previously listed unresolved SHA is not used",
+  "verified_local_source": "external source checkout recorded in release evidence",
+  "verified_install_prefix": "external SDK2 install prefix recorded in release evidence",
+  "verified_bridge_build_log": "release evidence log outside archive",
+  "verified_architecture": "x86_64",
+  "required_architecture": "x86_64 or aarch64 matching the official SDK2 lib directory",
+  "package_policy": "SDK2 source and build products are external build inputs and are not embedded in this deployment archive",
+  "required_official_refs": [
+    "unitree_hg::msg::dds_::LowState_",
+    "unitree_hg::msg::dds_::LowCmd_",
+    "unitree::robot::ChannelSubscriber",
+    "unitree::robot::ChannelPublisher",
+    "unitree::robot::b2::MotionSwitcherClient"
+  ]
+}

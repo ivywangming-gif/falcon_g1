@@ -1,0 +1,73 @@
+schema: G1_HARDWARE_PROFILE.v2
+status: PENDING_FIELD_CONFIGURATION
+g1_model: G1_29DOF
+
+network:
+  robot_network_interface: PENDING_LAB_INTERFACE
+  dds_domain: PENDING_LAB_DDS_DOMAIN
+  state_topic: rt/lowstate
+  command_topic: rt/lowcmd
+
+sdk2:
+  bridge_command: [PENDING_BUILD_PATH]
+  expected_mode_machine: 5
+  expected_mode_pr: 0
+  max_state_age_ms: 200
+  lowstate_expected_rate_hz: 50
+  falcon_command_rate_hz: 50
+  lowcmd_publication_rate_hz: DISABLED_UNTIL_AUTHORIZED
+
+providers:
+  robot_localization_provider: UWB_ROBOT_TAG_PLUS_G1_IMU
+  robot_localization_host_or_topic: rt/lowstate
+  box_tracker_provider: NOOPLOOP_LINKTRACK_TWO_TAG
+  box_tracker_host_or_topic: PENDING_UWB_SERIAL_DEVICE
+  nominal_sensor_rate_hz: PENDING_SITE_VERIFICATION
+
+uwb:
+  protocol: NODE_FRAME1_OR_ANCHOR_FRAME0
+  receiver_mode: SINGLE_RECEIVER_MULTI_NODE
+  serial_device: PENDING_UWB_SERIAL_DEVICE
+  baudrate: 921600
+  timeout_s: 0.10
+  timestamp_scale_s: 0.001
+  robot_tag_id: PENDING_ROBOT_TAG_ID
+  box_tag_ids: [PENDING_BOX_TAG_A_ID, PENDING_BOX_TAG_B_ID]
+  max_tag_age_s: 0.20
+  uwb_to_world_translation_m: [PENDING_X_M, PENDING_Y_M, PENDING_Z_M]
+  uwb_to_world_yaw_rad: PENDING_WORLD_YAW_RAD
+  robot_tag_offset_root_m: [PENDING_TAG_X_ROOT_M, PENDING_TAG_Y_ROOT_M, PENDING_TAG_Z_ROOT_M]
+  box_tag_offsets_local_m:
+    tag_a: [PENDING_X_A_M, PENDING_Y_A_M, PENDING_Z_A_M]
+    tag_b: [PENDING_X_B_M, PENDING_Y_B_M, PENDING_Z_B_M]
+  robot_yaw_source: G1_IMU
+  robot_root_from_tag: "ROBOT_ROOT = UWB_ROBOT_TAG - Rz(IMU_YAW) * robot_tag_offset_root_m"
+
+robot_state:
+  root_frame: ROBOT_ROOT
+  root_link_source: G1_PELVIS_ROOT_CONTRACT
+  imu_source: rt/lowstate
+  joint_state_source: rt/lowstate
+  joint_count: 29
+  joint_order_manifest: manifests/falcon_joint_order_audit.json
+  yaw_source: G1_IMU_QUATERNION
+
+frames:
+  world_frame_name: WORLD
+  robot_root_frame_name: ROBOT_ROOT
+  box_frame_name: BOX_GEOMETRIC_CENTER
+  uwb_frame_name: LINKTRACK_LOCAL
+  clock_source: UWB_DEVICE_TIME_WITH_RECEIVE_FRESHNESS
+
+disabled_inputs:
+  camera: true
+  lidar: true
+  status: UWB_AND_LOWSTATE_ONLY
+
+safety:
+  real_mode_authorized: false
+  raw_zero_lowcmd_safe: false
+  live_mode_machine_required: true
+  lowcmd_published: false
+  motion_service_released: false
+  readonly_monitor_only: true
