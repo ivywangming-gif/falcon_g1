@@ -1,0 +1,835 @@
+[
+  {
+    "time_s": 0.0,
+    "event": "INITIAL_LEGAL_REAR_STANCE",
+    "seed": 7401,
+    "plant_reset_count": 1,
+    "adapt_reset_count": "not_exposed",
+    "c4_history_reset_count": 1
+  },
+  {
+    "time_s": 12.60000000000057,
+    "event": "PUSH_STOP_REQUEST",
+    "segment": "REAR_4P2",
+    "progress_m": 3.996377559802225,
+    "requested_m": 4.2,
+    "timeout": false
+  },
+  {
+    "time_s": 14.000000000000789,
+    "event": "PUSH_STAGE_STOPPED",
+    "segment": "REAR_4P2",
+    "progress_m": 4.225848103140953,
+    "target_m": 4.2,
+    "stop_coast_compensation_m": 0.21449863733997532,
+    "max_cross_track_m": 0.046013169044207464,
+    "final_cross_track_m": 0.0050600100254258274,
+    "max_abs_yaw_error_rad": 0.04298302486431936,
+    "final_abs_yaw_error_rad": 0.042971345283524476,
+    "final_center_error_m": 0.026338719358441297,
+    "box_stop_drift_m": 0.2295230450625583,
+    "wrist_force_at_robot_stop_N": 2.601785135569786,
+    "stop_settled": true,
+    "task_path_pass": true,
+    "bilateral_contact_diagnostic_only": true,
+    "left_wrist_peak_N": 85.82470553495801,
+    "right_wrist_peak_N": 91.37742941377968,
+    "left_palm_peak_N": 0.0,
+    "right_palm_peak_N": 0.0
+  },
+  {
+    "time_s": 14.000000000000789,
+    "event": "REPOSITION_START",
+    "case": "Q1_REAR_TO_RIGHT",
+    "source_face": "rear",
+    "target_face": "right",
+    "live_box_pose": [
+      4.225848103140953,
+      0.0050600100254258274,
+      0.042971345283524476
+    ],
+    "route_points": [
+      [
+        3.2267712293367223,
+        -0.03789811178600804
+      ],
+      [
+        3.228919135427294,
+        -0.08785195547621938
+      ],
+      [
+        3.231067041517866,
+        -0.13780579916643093
+      ],
+      [
+        3.2332149476084373,
+        -0.18775964285664248
+      ],
+      [
+        3.235362853699009,
+        -0.2377134865468541
+      ],
+      [
+        3.237510759789581,
+        -0.28766733023706564
+      ],
+      [
+        3.2396586658801523,
+        -0.337621173927277
+      ],
+      [
+        3.241806571970724,
+        -0.3875750176174885
+      ],
+      [
+        3.2939083217515073,
+        -0.43538095521712844
+      ],
+      [
+        3.296056227842079,
+        -0.48533479890734
+      ],
+      [
+        3.298204133932651,
+        -0.5352886425975516
+      ],
+      [
+        3.3503058837134345,
+        -0.5830945801971913
+      ],
+      [
+        3.4024076334942177,
+        -0.6309005177968311
+      ],
+      [
+        3.4545093832750005,
+        -0.678706455396471
+      ],
+      [
+        3.504463226965212,
+        -0.6765585493058993
+      ],
+      [
+        3.556564976745995,
+        -0.7243644869055391
+      ],
+      [
+        3.6065188204362073,
+        -0.7222165808149674
+      ],
+      [
+        3.6564726641264187,
+        -0.7200686747243957
+      ],
+      [
+        3.70642650781663,
+        -0.717920768633824
+      ],
+      [
+        3.7563803515068415,
+        -0.7157728625432523
+      ],
+      [
+        3.8063341951970524,
+        -0.7136249564526806
+      ],
+      [
+        3.8562880388872647,
+        -0.711477050362109
+      ],
+      [
+        3.906241882577476,
+        -0.7093291442715373
+      ],
+      [
+        3.9561957262676875,
+        -0.7071812381809656
+      ],
+      [
+        4.006149569957898,
+        -0.7050333320903939
+      ],
+      [
+        4.05610341364811,
+        -0.7028854259998222
+      ],
+      [
+        4.106057257338322,
+        -0.7007375199092505
+      ],
+      [
+        4.156011101028533,
+        -0.6985896138186788
+      ],
+      [
+        4.205964944718745,
+        -0.6964417077281071
+      ],
+      [
+        4.255918788408956,
+        -0.6942938016375354
+      ]
+    ],
+    "preflight": {
+      "case": "Q1_REAR_TO_RIGHT",
+      "route_report": {
+        "robot_radius_m": 0.30503462028254147,
+        "tracking_margin_m": 0.08920371532440174,
+        "world_obstacle_geometry": [
+          {
+            "name": "obstacle_0_door_wall_lower",
+            "bounds_xy_m": [
+              5.0,
+              5.300000000000001,
+              -3.0,
+              0.0
+            ],
+            "center_xy_m": [
+              5.15,
+              -1.5
+            ],
+            "size_xy_m": [
+              0.3,
+              3.0
+            ]
+          },
+          {
+            "name": "obstacle_1_door_wall_upper",
+            "bounds_xy_m": [
+              5.0,
+              5.300000000000001,
+              1.4000000000000001,
+              4.0
+            ],
+            "center_xy_m": [
+              5.15,
+              2.7
+            ],
+            "size_xy_m": [
+              0.3,
+              2.6
+            ]
+          },
+          {
+            "name": "obstacle_2_fig3_lower_shelf",
+            "bounds_xy_m": [
+              0.9,
+              2.7,
+              -0.975,
+              -0.525
+            ],
+            "center_xy_m": [
+              1.8,
+              -0.75
+            ],
+            "size_xy_m": [
+              1.8,
+              0.45
+            ]
+          }
+        ],
+        "path_checks": {
+          "translated_planned_route": {
+            "obstacles": [
+              {
+                "obstacle": "obstacle_0_door_wall_lower",
+                "min_center_to_aabb_m": 0.7440812115910438,
+                "closest_path_xy_m": [
+                  4.255918788408956,
+                  -0.6942938016375354
+                ],
+                "clearance_after_robot_radius_m": 0.4390465913085023,
+                "clearance_after_radius_plus_tracking_margin_m": 0.3498428759841006
+              },
+              {
+                "obstacle": "obstacle_1_door_wall_upper",
+                "min_center_to_aabb_m": 2.2225488469368218,
+                "closest_path_xy_m": [
+                  4.255918788408956,
+                  -0.6942938016375354
+                ],
+                "clearance_after_robot_radius_m": 1.9175142266542804,
+                "clearance_after_radius_plus_tracking_margin_m": 1.8283105113298785
+              },
+              {
+                "obstacle": "obstacle_2_fig3_lower_shelf",
+                "min_center_to_aabb_m": 0.558963314729599,
+                "closest_path_xy_m": [
+                  3.241806571970724,
+                  -0.3875750176174885
+                ],
+                "clearance_after_robot_radius_m": 0.25392869444705757,
+                "clearance_after_radius_plus_tracking_margin_m": 0.16472497912265582
+              }
+            ],
+            "minimum_clearance_after_radius_plus_tracking_margin_m": 0.16472497912265582
+          },
+          "withdraw_and_join_staging_segments": {
+            "obstacles": [
+              {
+                "obstacle": "obstacle_0_door_wall_lower",
+                "min_center_to_aabb_m": 1.617685788681953,
+                "closest_path_xy_m": [
+                  3.382314211318047,
+                  -0.014967847586220622
+                ],
+                "clearance_after_robot_radius_m": 1.3126511683994115,
+                "clearance_after_radius_plus_tracking_margin_m": 1.2234474530750097
+              },
+              {
+                "obstacle": "obstacle_1_door_wall_upper",
+                "min_center_to_aabb_m": 2.14919550544066,
+                "closest_path_xy_m": [
+                  3.382314211318047,
+                  -0.014967847586220622
+                ],
+                "clearance_after_robot_radius_m": 1.8441608851581188,
+                "clearance_after_radius_plus_tracking_margin_m": 1.754957169833717
+              },
+              {
+                "obstacle": "obstacle_2_fig3_lower_shelf",
+                "min_center_to_aabb_m": 0.5257663134892021,
+                "closest_path_xy_m": [
+                  2.927048167195453,
+                  -0.0507855483294382
+                ],
+                "clearance_after_robot_radius_m": 0.22073169320666064,
+                "clearance_after_radius_plus_tracking_margin_m": 0.1315279778822589
+              }
+            ],
+            "minimum_clearance_after_radius_plus_tracking_margin_m": 0.1315279778822589
+          }
+        },
+        "route_clear_under_planner_margin": true
+      },
+      "exact_geometry": {
+        "classification": "STATIC_MUJOCO_SIGNED_GEOM_DISTANCE_PREFLIGHT_DYNAMIC_GATES_STILL_REQUIRED",
+        "samples": 398,
+        "minimum_exact_box_clearance_m": 0.0,
+        "minimum_exact_obstacle_clearance_m": 0.0,
+        "closest_box_geom_pair": [
+          "geom_27",
+          "push_box_geom"
+        ],
+        "closest_obstacle": "obstacle_2_fig3_lower_shelf",
+        "closest_obstacle_geom_pair": [
+          "geom_6",
+          "obstacle_2_fig3_lower_shelf"
+        ],
+        "robot_collision_geom_count": 39,
+        "obstacle_geom_count": 3,
+        "box_pose_from_live_state": [
+          4.2258496492513915,
+          0.005061067223229637,
+          0.48488704747294586,
+          0.9997691916477436,
+          -1.1244224620639264e-05,
+          1.3715672338050934e-05,
+          0.02148402004897339
+        ],
+        "source_dimensions_m": [
+          1.12,
+          0.545,
+          0.97
+        ],
+        "uses_separate_mjdata_clone": true,
+        "uses_contact_filter_enabled_pairs": true,
+        "distance_method": "mujoco.mj_geomDistance_signed_3d"
+      },
+      "q2_fixed_rear_heading_route_geometry": null
+    }
+  },
+  {
+    "time_s": 37.40000000000068,
+    "event": "PUSH_STAGE_START",
+    "segment": "RIGHT_0P7",
+    "fixed_reference": {
+      "face": "right",
+      "start": [
+        4.2,
+        0.0
+      ],
+      "yaw": 0.0,
+      "length": 0.7
+    },
+    "box_live_pose": [
+      4.223173168530592,
+      0.02678466256206985,
+      0.041501421002531194
+    ]
+  },
+  {
+    "time_s": 39.10000000000155,
+    "event": "PUSH_STOP_REQUEST",
+    "segment": "RIGHT_0P7",
+    "progress_m": 0.4907388471341408,
+    "requested_m": 0.7,
+    "timeout": false
+  },
+  {
+    "time_s": 40.60000000000232,
+    "event": "PUSH_STAGE_STOPPED",
+    "segment": "RIGHT_0P7",
+    "progress_m": 0.7169044724078742,
+    "target_m": 0.7,
+    "stop_coast_compensation_m": 0.2272624700607101,
+    "max_cross_track_m": 0.023528230511246306,
+    "final_cross_track_m": 0.021079902212277624,
+    "max_abs_yaw_error_rad": 0.09299985895539445,
+    "final_abs_yaw_error_rad": 0.08724758593089532,
+    "final_center_error_m": 0.027020796891797445,
+    "box_stop_drift_m": 0.2262382343319537,
+    "wrist_force_at_robot_stop_N": 0.0,
+    "stop_settled": true,
+    "task_path_pass": true,
+    "bilateral_contact_diagnostic_only": true,
+    "left_wrist_peak_N": 68.94061948655924,
+    "right_wrist_peak_N": 94.0434912731288,
+    "left_palm_peak_N": 8.26426572566393,
+    "right_palm_peak_N": 21.58483406146557
+  },
+  {
+    "time_s": 40.60000000000232,
+    "event": "RIGHT_PUSH_UNLOAD_BEGIN",
+    "box_pose": [
+      4.1789200977877226,
+      0.7169044724078742,
+      0.08724758593089532
+    ],
+    "root_xy": [
+      4.233055435510796,
+      0.15058767181748708
+    ],
+    "withdraw_target": [
+      4.266057035682457,
+      -0.27929187071647643
+    ],
+    "wrist_force_is_diagnostic_only": true,
+    "global_reference_unchanged": true
+  },
+  {
+    "time_s": 42.40000000000324,
+    "event": "WITHDRAW_GEOMETRIC_CLEARANCE_REACHED",
+    "remaining_m": 0.07369802727612008,
+    "root_xy": [
+      4.206729351850946,
+      -0.21050182240157192
+    ],
+    "box_xy": [
+      4.178920097779997,
+      0.7169044723625356
+    ]
+  },
+  {
+    "event": "Q2_UNLOAD_SETTLED",
+    "time_s": 43.800000000003955,
+    "box_displacement_during_unload_m": 4.5992086868540015e-11,
+    "box_start_xy": [
+      4.1789200977877226,
+      0.7169044724078742
+    ],
+    "box_settled_xy": [
+      4.178920097779997,
+      0.7169044723625356
+    ],
+    "root_withdraw_distance_m": 0.5953749565316129,
+    "actual_box_twist": [
+      -3.2349082769051996e-18,
+      1.0821686002132098e-18,
+      3.074002110834619e-15,
+      4.528053364315148e-19,
+      -2.8267624809304078e-18,
+      -2.304438248374968e-31
+    ],
+    "global_reference_unchanged": true,
+    "local_base_route_recomputed_from_live_box": true
+  },
+  {
+    "time_s": 43.800000000003955,
+    "event": "REPOSITION_START",
+    "case": "Q2_RIGHT_TO_REAR",
+    "source_face": "right",
+    "target_face": "rear",
+    "live_box_pose": [
+      4.178920097779997,
+      0.7169044723625356,
+      0.08724758593089532
+    ],
+    "route_points": [
+      [
+        4.239915954306311,
+        0.019567032175490162
+      ],
+      [
+        4.190106137150093,
+        0.015210185280753463
+      ],
+      [
+        4.140296319993876,
+        0.010853338386016764
+      ],
+      [
+        4.090486502837659,
+        0.006496491491280065
+      ],
+      [
+        4.040676685681441,
+        0.0021396445965433664
+      ],
+      [
+        3.9908668685252233,
+        -0.0022172022981933326
+      ],
+      [
+        3.9410570513690057,
+        -0.0065740491929300315
+      ],
+      [
+        3.8912472342127886,
+        -0.01093089608766673
+      ],
+      [
+        3.841437417056571,
+        -0.01528774298240343
+      ],
+      [
+        3.791627599900353,
+        -0.01964458987714013
+      ],
+      [
+        3.7418177827441355,
+        -0.024001436771876827
+      ],
+      [
+        3.6920079655879183,
+        -0.028358283666613526
+      ],
+      [
+        3.6421981484317008,
+        -0.032715130561350225
+      ],
+      [
+        3.5923883312754836,
+        -0.037071977456086924
+      ],
+      [
+        3.542578514119265,
+        -0.04142882435082362
+      ],
+      [
+        3.488411850068311,
+        0.004024145910657473
+      ],
+      [
+        3.438602032912094,
+        -0.0003327009840792261
+      ],
+      [
+        3.3844353688611397,
+        0.045120269277401426
+      ],
+      [
+        3.3302687048101856,
+        0.09057323953888208
+      ],
+      [
+        3.2761020407592305,
+        0.13602620980036317
+      ],
+      [
+        3.271745193864494,
+        0.18583602695658052
+      ],
+      [
+        3.2673883469697573,
+        0.23564584411279832
+      ],
+      [
+        3.213221682918803,
+        0.281098814374279
+      ],
+      [
+        3.2088648360240666,
+        0.3309086315304968
+      ],
+      [
+        3.20450798912933,
+        0.3807184486867142
+      ],
+      [
+        3.200151142234593,
+        0.4305282658429315
+      ],
+      [
+        3.1957942953398564,
+        0.4803380829991494
+      ],
+      [
+        3.19143744844512,
+        0.5301479001553667
+      ],
+      [
+        3.187080601550383,
+        0.5799577173115845
+      ],
+      [
+        3.1827237546556466,
+        0.6297675344678019
+      ]
+    ],
+    "preflight": {
+      "case": "Q2_RIGHT_TO_REAR",
+      "route_report": {
+        "robot_radius_m": 0.30503462028254147,
+        "tracking_margin_m": 0.08920371532440174,
+        "world_obstacle_geometry": [
+          {
+            "name": "obstacle_0_door_wall_lower",
+            "bounds_xy_m": [
+              5.0,
+              5.300000000000001,
+              -3.0,
+              0.0
+            ],
+            "center_xy_m": [
+              5.15,
+              -1.5
+            ],
+            "size_xy_m": [
+              0.3,
+              3.0
+            ]
+          },
+          {
+            "name": "obstacle_1_door_wall_upper",
+            "bounds_xy_m": [
+              5.0,
+              5.300000000000001,
+              1.4000000000000001,
+              4.0
+            ],
+            "center_xy_m": [
+              5.15,
+              2.7
+            ],
+            "size_xy_m": [
+              0.3,
+              2.6
+            ]
+          },
+          {
+            "name": "obstacle_2_fig3_lower_shelf",
+            "bounds_xy_m": [
+              0.9,
+              2.7,
+              -0.975,
+              -0.525
+            ],
+            "center_xy_m": [
+              1.8,
+              -0.75
+            ],
+            "size_xy_m": [
+              1.8,
+              0.45
+            ]
+          }
+        ],
+        "path_checks": {
+          "translated_planned_route": {
+            "obstacles": [
+              {
+                "obstacle": "obstacle_0_door_wall_lower",
+                "min_center_to_aabb_m": 0.7603358634618271,
+                "closest_path_xy_m": [
+                  4.239915954306311,
+                  0.019567032175490162
+                ],
+                "clearance_after_robot_radius_m": 0.45530124317928566,
+                "clearance_after_radius_plus_tracking_margin_m": 0.3660975278548839
+              },
+              {
+                "obstacle": "obstacle_1_door_wall_upper",
+                "min_center_to_aabb_m": 1.5758562546041026,
+                "closest_path_xy_m": [
+                  4.239915954306311,
+                  0.019567032175490162
+                ],
+                "clearance_after_robot_radius_m": 1.2708216343215613,
+                "clearance_after_radius_plus_tracking_margin_m": 1.1816179189971594
+              },
+              {
+                "obstacle": "obstacle_2_fig3_lower_shelf",
+                "min_center_to_aabb_m": 0.8768404709010549,
+                "closest_path_xy_m": [
+                  3.2761020407592305,
+                  0.13602620980036317
+                ],
+                "clearance_after_robot_radius_m": 0.5718058506185134,
+                "clearance_after_radius_plus_tracking_margin_m": 0.48260213529411167
+              }
+            ],
+            "minimum_clearance_after_radius_plus_tracking_margin_m": 0.3660975278548839
+          },
+          "withdraw_and_join_staging_segments": {
+            "obstacles": [
+              {
+                "obstacle": "obstacle_0_door_wall_lower",
+                "min_center_to_aabb_m": 0.7603358634618271,
+                "closest_path_xy_m": [
+                  4.239915954306311,
+                  0.019567032175490162
+                ],
+                "clearance_after_robot_radius_m": 0.45530124317928566,
+                "clearance_after_radius_plus_tracking_margin_m": 0.3660975278548839
+              },
+              {
+                "obstacle": "obstacle_1_door_wall_upper",
+                "min_center_to_aabb_m": 1.5758562546041026,
+                "closest_path_xy_m": [
+                  4.239915954306311,
+                  0.019567032175490162
+                ],
+                "clearance_after_robot_radius_m": 1.2708216343215613,
+                "clearance_after_radius_plus_tracking_margin_m": 1.1816179189971594
+              },
+              {
+                "obstacle": "obstacle_2_fig3_lower_shelf",
+                "min_center_to_aabb_m": 1.4812279658632852,
+                "closest_path_xy_m": [
+                  4.178918675882623,
+                  -0.442320879412786
+                ],
+                "clearance_after_robot_radius_m": 1.1761933455807436,
+                "clearance_after_radius_plus_tracking_margin_m": 1.086989630256342
+              }
+            ],
+            "minimum_clearance_after_radius_plus_tracking_margin_m": 0.3660975278548839
+          }
+        },
+        "route_clear_under_planner_margin": true
+      },
+      "exact_geometry": {
+        "classification": "STATIC_MUJOCO_SIGNED_GEOM_DISTANCE_PREFLIGHT_DYNAMIC_GATES_STILL_REQUIRED",
+        "samples": 401,
+        "minimum_exact_box_clearance_m": 0.0,
+        "minimum_exact_obstacle_clearance_m": 0.0,
+        "closest_box_geom_pair": [
+          "geom_23",
+          "push_box_geom"
+        ],
+        "closest_obstacle": "obstacle_0_door_wall_lower",
+        "closest_obstacle_geom_pair": [
+          "geom_29",
+          "obstacle_0_door_wall_lower"
+        ],
+        "robot_collision_geom_count": 39,
+        "obstacle_geom_count": 3,
+        "box_pose_from_live_state": [
+          4.178920097779997,
+          0.7169044723625356,
+          0.4848922445797834,
+          0.9990486332317235,
+          4.856329425228792e-17,
+          1.952848580453706e-18,
+          0.04360995801218569
+        ],
+        "source_dimensions_m": [
+          1.12,
+          0.545,
+          0.97
+        ],
+        "uses_separate_mjdata_clone": true,
+        "uses_contact_filter_enabled_pairs": true,
+        "distance_method": "mujoco.mj_geomDistance_signed_3d"
+      },
+      "q2_fixed_rear_heading_route_geometry": {
+        "classification": "STATIC_MUJOCO_SIGNED_GEOM_DISTANCE_PREFLIGHT_DYNAMIC_GATES_STILL_REQUIRED",
+        "samples": 255,
+        "minimum_exact_box_clearance_m": 0.0,
+        "minimum_exact_obstacle_clearance_m": 0.0,
+        "closest_box_geom_pair": [
+          "geom_72",
+          "push_box_geom"
+        ],
+        "closest_obstacle": "obstacle_0_door_wall_lower",
+        "closest_obstacle_geom_pair": [
+          "geom_29",
+          "obstacle_0_door_wall_lower"
+        ],
+        "robot_collision_geom_count": 39,
+        "obstacle_geom_count": 3,
+        "box_pose_from_live_state": [
+          4.178920097779997,
+          0.7169044723625356,
+          0.4848922445797834,
+          0.9990486332317235,
+          4.856329425228792e-17,
+          1.952848580453706e-18,
+          0.04360995801218569
+        ],
+        "source_dimensions_m": [
+          1.12,
+          0.545,
+          0.97
+        ],
+        "uses_separate_mjdata_clone": true,
+        "uses_contact_filter_enabled_pairs": true,
+        "distance_method": "mujoco.mj_geomDistance_signed_3d"
+      }
+    }
+  },
+  {
+    "time_s": 55.30000000000984,
+    "event": "PUSH_STAGE_START",
+    "segment": "REAR_3P8",
+    "fixed_reference": {
+      "face": "rear",
+      "start": [
+        4.2,
+        0.7
+      ],
+      "yaw": 0.0,
+      "length": 3.8
+    },
+    "box_live_pose": [
+      4.193396143664461,
+      0.7139697075084754,
+      0.0869728371003667
+    ]
+  },
+  {
+    "time_s": 66.4000000000121,
+    "event": "PUSH_STOP_REQUEST",
+    "segment": "REAR_3P8",
+    "progress_m": 3.5764801040992378,
+    "requested_m": 3.8,
+    "timeout": false
+  },
+  {
+    "time_s": 67.80000000001083,
+    "event": "PUSH_STAGE_STOPPED",
+    "segment": "REAR_3P8",
+    "progress_m": 3.801854816746448,
+    "target_m": 3.8,
+    "stop_coast_compensation_m": 0.21449863733997532,
+    "max_cross_track_m": 0.054136362734944155,
+    "final_cross_track_m": 0.020961213852662364,
+    "max_abs_yaw_error_rad": 0.08732641475341196,
+    "final_abs_yaw_error_rad": 0.029663034988997233,
+    "final_center_error_m": 0.02104311838440179,
+    "box_stop_drift_m": 0.22539996059210515,
+    "wrist_force_at_robot_stop_N": 0.0,
+    "stop_settled": true,
+    "task_path_pass": true,
+    "bilateral_contact_diagnostic_only": true,
+    "left_wrist_peak_N": 95.29408709185077,
+    "right_wrist_peak_N": 108.5416636348008,
+    "left_palm_peak_N": 0.0,
+    "right_palm_peak_N": 0.0
+  },
+  {
+    "time_s": 68.30000000001037,
+    "event": "FINAL_STOP_SETTLED"
+  }
+]

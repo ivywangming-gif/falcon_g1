@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE",
+  "candidate": "plus1500",
+  "scope": "full",
+  "physics_steps": 13660,
+  "simulation_time_s": 68.30000000001037,
+  "phase": "DONE",
+  "result": "PASS_TASK_DIAGNOSTIC_UNQUALIFIED_SAFETY"
+}

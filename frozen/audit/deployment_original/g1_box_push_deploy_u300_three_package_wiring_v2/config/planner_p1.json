@@ -1,0 +1,51 @@
+{
+  "schema": "ACCESS_AWARE_PLANNER_P1_DEPLOYMENT.v1",
+  "planner": "P1",
+  "spatial_primitive_lengths_m": [
+    0.35,
+    0.7
+  ],
+  "box_dimensions_m": {
+    "length": 1.4,
+    "width": 0.7,
+    "height": 0.8
+  },
+  "state": "box SE(2) + interaction template lambda + previous primitive",
+  "costs": {
+    "reposition_fixed_cost_m": 0.2,
+    "reposition_path_weight": 1.0,
+    "primitive_switch_cost_m": 0.1,
+    "turn_cost_weight_m_per_rad": 0.2
+  },
+  "heuristic_and_search": {
+    "astar_resolution_m": 0.05,
+    "astar_weight": 1.25,
+    "state_xy_resolution_m": 0.01,
+    "state_yaw_resolution_rad": 0.01,
+    "lazy_reposition_validation": true
+  },
+  "robot_planning_footprint": {
+    "robot_radius_m": 0.30503462028254147,
+    "tracking_margin_m": 0.08920371532440174,
+    "effective_disc_radius_m": 0.3942383356069432
+  },
+  "dynamic_envelope": {
+    "body_center_offset_max_m": 0.30503462028254147,
+    "full_g1_replay_required": true,
+    "reject_any_body_obstacle_contact": true,
+    "replan_or_delete_edge_on_replay_failure": true,
+    "source": "config/z_reposition_dynamic_envelope.json"
+  },
+  "validity": {
+    "push_edge": "box footprint + all intermediate stance samples",
+    "reposition_edge": "explicit A* connectivity + full-G1 replay certificate + tracking tube + positive clearance",
+    "terminal_connector": "explicit planner terminal connector only",
+    "workspace_bounds_order": "xmin,ymin,xmax,ymax"
+  },
+  "runtime_semantics": {
+    "continuous_reference_no_reanchor": true,
+    "actor_history_reset_at_nodes": false,
+    "falcon_history_reset_at_nodes": false,
+    "tactile_freshness_required": false
+  }
+}

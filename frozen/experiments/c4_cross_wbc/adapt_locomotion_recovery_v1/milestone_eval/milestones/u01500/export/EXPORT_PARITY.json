@@ -1,0 +1,16 @@
+{
+  "onnx_sha256": "31f251a9059cb9ef1e182e3aa798d4803982f41c63025f66c4794a641ff221c4",
+  "checkpoint_sha256": "e97f4332963eb000411afaf1b1aa8179db7601fa4a1d3ba5556e9eccd9518ca9",
+  "input_count": 494,
+  "max_lower15_abs_error": 2.384185791015625e-06,
+  "max_golden_upper_raw_error": 0.0,
+  "threshold_lower15_abs": 3e-05,
+  "onnx_runtime_providers": [
+    "CPUExecutionProvider"
+  ],
+  "exporter_source": "/home/ivy/robotics/experiments/c4_cross_wbc/scripts/long_horizon/adapt_golden_standing_v3_stage1_boundary/export.py",
+  "exporter_source_sha256": "1bc9cf411b5af1531f5eddc6d29920b812487c1242b3ef040d708be8fadb6710",
+  "actor_forward_source_sha256": "b8fdc32324ef1f1bca686ed802b0740fe7156aa3cac23508d7ad8e9c7a911201",
+  "source_json_sha256": "876d022c4138dd42d1400af75639f782fc5b4a7a158fc8b544485180e00ad53f",
+  "measured_fixture": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/results/openfield_current_plant_ab_v2_slew_stop/forward_yaw_pos__settled__golden/policy_io_50hz.npz"
+}

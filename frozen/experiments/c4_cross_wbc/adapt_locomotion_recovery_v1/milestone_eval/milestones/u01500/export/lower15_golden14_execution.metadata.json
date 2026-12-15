@@ -1,0 +1,13 @@
+{
+  "schema": "ADAPT_LOWER15_EXECUTION_EXPORT.v1",
+  "checkpoint": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/training_prep/training512/model_new_update_001500.pt",
+  "checkpoint_sha256": "e97f4332963eb000411afaf1b1aa8179db7601fa4a1d3ba5556e9eccd9518ca9",
+  "onnx_sha256": "31f251a9059cb9ef1e182e3aa798d4803982f41c63025f66c4794a641ff221c4",
+  "json_sha256": "db9d1581e2f0d256ca1ddec41fcba5ffa9e0ad3f623561150b3d0c1b1cc97974",
+  "classification": "ADAPTED_LOWER15_ACTOR_PLUS_FIXED_GOLDEN14",
+  "trainable_action_dim": 15,
+  "executed_action_dim": 29,
+  "history": "ALL29 actual executed raw targets, fixed upper raw units included",
+  "actor_force_truth": false,
+  "real_g1_lowcmd_sent": false
+}

@@ -1,0 +1,17 @@
+{
+  "candidate": "plus1500",
+  "scope": "full",
+  "seed": 4047,
+  "out": "/home/ivy/robotics/experiments/c4_cross_wbc/results/fig3_finish_v1/plus1500_selected_seed4047",
+  "actor_npz": "/home/ivy/robotics/experiments/c4_cross_wbc/campaign/c4_adapt/v3/results/continuous_q2/v3_u100_actor.npz",
+  "actor_meta": "/home/ivy/robotics/experiments/c4_cross_wbc/campaign/c4_adapt/v3/results/continuous_q2/v3_u100_actor.json",
+  "max_seconds": 240.0,
+  "push_limit_s": 30.0,
+  "long_rear_stop_coast_m": 0.21449863733997532,
+  "right_stop_coast_m": 0.2272624700607101,
+  "initial_dx_m": 0.004,
+  "initial_dy_m": 0.002,
+  "initial_dyaw_rad": -0.002,
+  "no_video": true,
+  "reposition_envelope": "original_reposition"
+}

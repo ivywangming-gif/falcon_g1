@@ -1,0 +1,124 @@
+{
+  "schema": "C4_ADAPT_V3_CONTINUOUS_FIG3_CONTRACT.v1",
+  "mode": "C4_ADAPT_V3_FULL",
+  "lower_candidate": "plus1500",
+  "lower_identity": {
+    "candidate_id": "plus1500",
+    "label": "ADAPT U8500 + 1500 lower updates",
+    "source_actor_updates": 8500,
+    "new_lower_actor_updates": 1500,
+    "total_actor_updates": 10000,
+    "files": {
+      "checkpoint": {
+        "path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/training_prep/training512/model_new_update_001500.pt",
+        "sha256": "e97f4332963eb000411afaf1b1aa8179db7601fa4a1d3ba5556e9eccd9518ca9",
+        "bytes": 10913909
+      },
+      "onnx": {
+        "path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/lower15_golden14_execution.onnx",
+        "sha256": "31f251a9059cb9ef1e182e3aa798d4803982f41c63025f66c4794a641ff221c4",
+        "bytes": 1812775
+      },
+      "deployment_json": {
+        "path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/lower15_golden14_execution.json",
+        "sha256": "db9d1581e2f0d256ca1ddec41fcba5ffa9e0ad3f623561150b3d0c1b1cc97974",
+        "bytes": 6110
+      },
+      "export_metadata": {
+        "path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/lower15_golden14_execution.metadata.json",
+        "sha256": "5af54b4188d84441a77461e208fbaf1d3615cf279b2ba330237c52dc936e71d1",
+        "bytes": 726
+      },
+      "export_parity": {
+        "path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/EXPORT_PARITY.json",
+        "sha256": "51dae81d53861df11c8222c44974078924efffb04aba66702f161ba5f71b80d1",
+        "bytes": 1011
+      }
+    },
+    "checkpoint_path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/training_prep/training512/model_new_update_001500.pt",
+    "checkpoint_sha256": "e97f4332963eb000411afaf1b1aa8179db7601fa4a1d3ba5556e9eccd9518ca9",
+    "onnx_path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/lower15_golden14_execution.onnx",
+    "onnx_sha256": "31f251a9059cb9ef1e182e3aa798d4803982f41c63025f66c4794a641ff221c4",
+    "json_path": "/home/ivy/robotics/experiments/c4_cross_wbc/adapt_locomotion_recovery_v1/milestone_eval/milestones/u01500/export/lower15_golden14_execution.json",
+    "json_sha256": "db9d1581e2f0d256ca1ddec41fcba5ffa9e0ad3f623561150b3d0c1b1cc97974",
+    "actor_input_dim": 554,
+    "trainable_action_dim": 15,
+    "executed_action_dim": 29,
+    "upper_reference": "frozen Golden14D independently held; ONNX constant raw upper targets retained in29D action history",
+    "observer_dynamics": "native, same canonical observer model; no plant-matched candidate",
+    "actor_reads_external_force_truth": false,
+    "normalizer_state": "embedded ONNX/export and retained checkpoint, no refit",
+    "fullstate_inspection": "freeze/FULLSTATE_INSPECTION.json (read-only CPU capture; distinct from successful training recovery)"
+  },
+  "initial_state_sha256": "507ac91b42f9dc20e9314c385e65a66c05d07208fc2459b9fd7b660134d1b63d",
+  "checkpoint_sha256": "10f3e4bbcf42f7c1061fa51ed221e340e40028013adc19fccf0607aa66139180",
+  "lower_checkpoint_sha256": "e97f4332963eb000411afaf1b1aa8179db7601fa4a1d3ba5556e9eccd9518ca9",
+  "c4_sha256": "1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71",
+  "golden_sha256": "453a336b23be659a721bdfbadb3565bed0a6a833be904f6fd08f9e38e9d6197c",
+  "seed": 7401,
+  "formal_plan_sha256": "c8eab8a7e21fdacf8b9bf3a21989ae7ecc1508fedd564f8697508e8d069a4453",
+  "initial_box_pose_xy_yaw": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_robot_pose_xy_yaw": [
+    -0.8708421921730043,
+    -0.026755942031741142,
+    -0.02919837108323531
+  ],
+  "initial_root_perturbation_world_dx_dy_dyaw": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "seed_semantics": "IDENTIFIER_ONLY; INITIAL_PERTURBATION_IS_EXPLICIT",
+  "runner_source_sha256": "d6b4b4ff5caa6a083ce1a23732dd9b87807889806526323f96aee1e502ccad18",
+  "initial_robot_stance_target_xy_yaw": [
+    -0.8208421921730042,
+    -0.026755942031741142,
+    -0.02919837108323531
+  ],
+  "initial_precontact_clearance_m_along_rear_normal": 0.05,
+  "one_initial_reset": true,
+  "live_pose_reference_reanchor": false,
+  "predeclared_segment_references": {
+    "REAR_4P2": {
+      "face": "rear",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "length": 4.2
+    },
+    "RIGHT_0P7": {
+      "face": "right",
+      "start": [
+        4.2,
+        0.0
+      ],
+      "yaw": 0.0,
+      "length": 0.7
+    },
+    "REAR_3P8": {
+      "face": "rear",
+      "start": [
+        4.2,
+        0.7
+      ],
+      "yaw": 0.0,
+      "length": 3.8
+    }
+  },
+  "box": {
+    "dimensions_m": [
+      1.12,
+      0.545,
+      0.97
+    ],
+    "mass_kg": 2.0,
+    "floor_pair_mu": 0.5
+  },
+  "status": "PASS_TASK_DIAGNOSTIC_UNQUALIFIED_SAFETY"
+}

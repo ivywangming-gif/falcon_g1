@@ -1,0 +1,51 @@
+{
+  "fall": {
+    "False": 13661
+  },
+  "obstacle_robot_contact": {
+    "False": 13661
+  },
+  "obstacle_box_contact": {
+    "False": 13661
+  },
+  "finite": {
+    "True": 13661
+  },
+  "phase": {
+    "REAR_4P2_PUSH": 2521,
+    "REAR_4P2_STOP": 280,
+    "Q1_REAR_TO_RIGHT_REPOSITION": 4680,
+    "RIGHT_0P7_PUSH": 340,
+    "RIGHT_0P7_STOP": 300,
+    "Q2_UNLOAD_WITHDRAW": 360,
+    "Q2_UNLOAD_SETTLE": 280,
+    "Q2_RIGHT_TO_REAR_REPOSITION": 2300,
+    "REAR_3P8_PUSH": 2220,
+    "REAR_3P8_STOP": 280,
+    "FINAL_STOP": 100
+  },
+  "peak_normal_N": {
+    "world": 103.71366063625851,
+    "right_wrist_yaw_link": 108.5416636348008,
+    "left_wrist_yaw_link": 95.29408709185077,
+    "left_rubber_hand": 8.601720700484098,
+    "right_rubber_hand": 21.58483406146557
+  },
+  "contact_points": {
+    "world": 38475,
+    "right_wrist_yaw_link": 2536,
+    "left_wrist_yaw_link": 3104,
+    "left_rubber_hand": 23,
+    "right_rubber_hand": 18
+  },
+  "floor_pairs": [
+    [
+      0.5,
+      0.5,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  ],
+  "box_peak_final_second_mps": 0.09024712052026432
+}

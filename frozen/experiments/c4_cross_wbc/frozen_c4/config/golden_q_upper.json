@@ -1,0 +1,48 @@
+{
+  "schema": "G1_GOLDEN_Q_UPPER.v1",
+  "joint_names": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "joint_order": "official FALCON g1_29dof order indices 15:29",
+  "angles_rad": [
+    -0.6032374172165866,
+    0.03662461221100069,
+    0.6094324661997796,
+    1.3572834792309012,
+    0.06328465357932608,
+    0.09808133359995064,
+    0.13999402920254658,
+    -0.6004514950150219,
+    -0.03673124123668847,
+    -0.600427458872711,
+    1.3540984476612221,
+    -0.07171958521797506,
+    0.09941730025480283,
+    -0.1399438830183716
+  ],
+  "sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+  "expected_sha256": "35a1078c9b72aed52dbe33764dd63f5834d62cfed369e1155271fee7fdae1453",
+  "source_provenance": "/root/autodl-tmp/robotics/runs/s2u_g_realistic_pusher_precontact_preview_20260823/POSITION_ONLY_IK_PRECONTACT.json",
+  "geometry_mapping": {
+    "sphere_radius_m": 0.032,
+    "old_capsule_tip_x_m": 0.13,
+    "sphere_center_x_m": 0.098,
+    "effective_front_surface_preserved": true,
+    "orientation_constraint": "none"
+  },
+  "no_ik": true,
+  "no_dynamic_upper_body_residual": true
+}

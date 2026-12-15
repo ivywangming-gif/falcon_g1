@@ -1,0 +1,99 @@
+{
+  "schema": "HISTORICAL_REAR_PUSH_INITIALIZATION.v1",
+  "purpose": "exact historical static rear-push reset; distinct from the later moving-state deployment observation template",
+  "source": {
+    "runner": "/home/ivy/robotics/falcon-g1-access-push/scripts/run_planner_conditioned_object_residual_ppo.py",
+    "runner_sha256": "ad28b85d596710ca26c479a4d13a8a67917f877f2df7ce7dcac59d923f223cb1",
+    "constant_lines": {
+      "BOX_DIMS": 130,
+      "BOX_MASS": 131,
+      "BOX_FRICTION": 132,
+      "BOX_START": 133,
+      "PUSH_ROOT": 135,
+      "PUSH_ROOT_QUAT": 136,
+      "PHYSICS_DT": 138,
+      "FALCON_TICK_DT": 139,
+      "HIGH_LEVEL_DT": 140
+    },
+    "joint_seed_source_line": "q = DEFAULT_JOINT_POS.copy(); q[15:] = q_upper_value()"
+  },
+  "rigid_box": {
+    "dimensions_m": [
+      1.4,
+      0.7,
+      0.8
+    ],
+    "mass_kg": 5.0,
+    "ground_friction": 0.15,
+    "initial_center_world_m": [
+      1.8,
+      0.0,
+      0.4
+    ],
+    "initial_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "robot": {
+    "root_position_world_m": [
+      0.740036129951477,
+      -0.0004372163093648851,
+      0.7556158304214478
+    ],
+    "root_quaternion_wxyz": [
+      1.0,
+      -3.755358688134567e-16,
+      -5.364937660790012e-12,
+      2.9497998184524477e-05
+    ],
+    "joint_position_29d": [
+      -0.1,
+      0.0,
+      0.0,
+      0.3,
+      -0.2,
+      0.0,
+      -0.1,
+      0.0,
+      0.0,
+      0.3,
+      -0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.6032374172165866,
+      0.03662461221100069,
+      0.6094324661997796,
+      1.3572834792309012,
+      0.06328465357932608,
+      0.09808133359995064,
+      0.13999402920254658,
+      -0.6004514950150219,
+      -0.03673124123668847,
+      -0.600427458872711,
+      1.3540984476612221,
+      -0.07171958521797506,
+      0.09941730025480283,
+      -0.1399438830183716
+    ],
+    "joint_seed_contract": "historical DEFAULT_JOINT_POS with indices 15:29 replaced by frozen golden_q_upper",
+    "default_q_source": "/home/ivy/robotics/runs/u300_falcon_object_push_sim2sim_10h_v8/work/deployment_runtime_fixed/config/g1_29dof_falcon.yaml",
+    "golden_q_upper_source": "/home/ivy/robotics/runs/u300_falcon_object_push_sim2sim_10h_v8/work/deployment_runtime_fixed/config/golden_q_upper.json"
+  },
+  "timing": {
+    "physics_dt_s": 0.005,
+    "falcon_tick_dt_s": 0.02,
+    "u300_tick_dt_s": 0.1
+  },
+  "constraints": {
+    "frozen_u300_weights": true,
+    "frozen_falcon_weights": true,
+    "frozen_golden_q_upper": true,
+    "no_real_robot": true,
+    "no_real_lowcmd": true
+  }
+}

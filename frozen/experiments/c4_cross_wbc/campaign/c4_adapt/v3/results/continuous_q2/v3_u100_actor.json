@@ -1,0 +1,12 @@
+{
+  "schema": "C4_ADAPT_V3_NUMPY_ACTOR_EXPORT.v1",
+  "source_checkpoint": "/home/ivy/robotics/experiments/c4_cross_wbc/campaign/c4_adapt/v3/results/fig3_dr_corrected_512/best_checkpoint.pt",
+  "source_checkpoint_sha256": "10f3e4bbcf42f7c1061fa51ed221e340e40028013adc19fccf0607aa66139180",
+  "valid_actor_updates": 100,
+  "frozen_c4_checkpoint": "/home/ivy/robotics/experiments/c4_cross_wbc/frozen_c4/checkpoint/checkpoint_3100.pt",
+  "frozen_c4_checkpoint_sha256": "1af2fec531d3d1898ff2594b972c57605a49d848126ab7694997b37c71122d71",
+  "normalizer_equal_to_frozen_c4": true,
+  "numpy_vs_torch_max_abs_error": 1.430511474609375e-06,
+  "export_sha256": "26d248857eca081384ad6d2d30deda0fa15804e7dbab882497bab370a4e8425d",
+  "weights_changed": false
+}
