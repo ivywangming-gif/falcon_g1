@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""CPU authoritative CP1.14ZC adapter50 low-LR branch preflight."""
+from __future__ import annotations
+import argparse, hashlib, json, os, subprocess, sys
+from pathlib import Path
+REPO=Path("/root/autodl-tmp/robotics/falcon-g1-access-push"); FALCON=Path("/root/autodl-tmp/robotics/falcon_sandbox/FALCON"); sys.path[:0]=[str(REPO/"scripts"),str(REPO/"src"),str(FALCON)]
+import torch
+from falcon_g1.cp1_14za_contract import action_fingerprint, build_actor_from_payload, canonical_probe, compare_optimizer_state, validate_adapter_payload
+from falcon_g1.cp1_14z_family import MODEL100_SHA, base_state_sha256
+def sha(p):
+ h=hashlib.sha256();
+ with Path(p).open("rb") as f:
+  for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+ return h.hexdigest()
+def main():
+ ap=argparse.ArgumentParser(); ap.add_argument("--source-run",type=Path,required=True); ap.add_argument("--output",type=Path,required=True); a=ap.parse_args(); root=a.source_run.resolve(); worker=json.loads((root/"worker_results/resume_to_50.json").read_text()); gate=json.loads((root/"evaluations/adapter_50/family_gate.json").read_text()); summary=json.loads((root/"final_summary.json").read_text()); manifest=json.loads((root/"evaluations/adapter_50/student_manifest.json").read_text()); ck=Path(worker["final_checkpoint"]).resolve(); csha=sha(ck)
+ if csha!="5876634bc155ae13b32fc714c954a4154fbdaa168e4ff1c2f22daa824ff404fc":raise RuntimeError("ADAPTER50_SHA_MISMATCH")
+ if not(csha==worker.get("final_checkpoint_sha256")==gate.get("checkpoint_sha256")==summary.get("adapter50_checkpoint_sha256") and gate.get("update")==50 and manifest.get("result_complete_all") and manifest.get("valid_cases")==9):raise RuntimeError("ADAPTER50_SOURCE_CONTRACT_FAILURE")
+ payload=torch.load(ck,map_location="cpu",weights_only=False); contract=validate_adapter_payload(payload,csha,expected_update=50); actor=build_actor_from_payload(payload); probe=canonical_probe(); f,a1=action_fingerprint(actor,probe); f2,a2=action_fingerprint(build_actor_from_payload(payload),probe); net=actor.actor
+ opt=torch.optim.AdamW([{"params":net.stand_adapter.parameters(),"lr":2.5e-5,"name":"stand_adapter"},{"params":net.translation_adapter.parameters(),"lr":2.5e-5,"name":"translation_adapter"},{"params":net.yaw_adapter.parameters(),"lr":2.5e-5,"name":"yaw_adapter"}],weight_decay=0.0)
+ opt.load_state_dict(payload["adapter_optimizer_state_dict"]); source_optimizer_lr=[float(x.get("lr",0)) for x in opt.param_groups]; forbidden=("model150","model200","model102","adapter75"); provenance=payload.get("provenance") or {}; ptxt=json.dumps(provenance).lower(); forbidden_pass=not any(x in ptxt for x in forbidden) and provenance.get("no_box") is True and provenance.get("no_force") is True
+ gpu=subprocess.run(["nvidia-smi","--query-compute-apps=pid,process_name,used_memory","--format=csv,noheader"],capture_output=True,text=True,check=False,timeout=20); tmux=subprocess.run(["tmux","ls"],capture_output=True,text=True,check=False,timeout=20); ps=subprocess.run(["ps","-eo","pid=,cmd="],capture_output=True,text=True,check=True).stdout.splitlines(); old=[x.strip() for x in ps if str(os.getpid()) not in x and any(t in x for t in ("cp1_14z_train_worker.py","cp1_14zb_campaign.py","cp1_14zb_driver.sh","cp1_14zc_campaign.py","cp1_14zc_train_worker.py"))]; g=[x.strip() for x in gpu.stdout.splitlines() if x.strip()]; tm=[x.strip() for x in tmux.stdout.splitlines() if x.strip()]
+ resource=not g and not tm and not old; schema=payload.get("observation_schema") or {}; groups=opt.param_groups; fresh_opt=torch.optim.AdamW([{"params":net.stand_adapter.parameters(),"lr":2.5e-5},{"params":net.translation_adapter.parameters(),"lr":2.5e-5},{"params":net.yaw_adapter.parameters(),"lr":2.5e-5}]); fresh=fresh_opt.state; lr_pass=all(abs(float(x.get("lr",0))-2.5e-5)<1e-12 for x in fresh_opt.param_groups)
+ out={"status":"PASS" if all((f==f2,float((a1-a2).abs().max())<=1e-6,lr_pass,not fresh,resource,forbidden_pass,(schema.get("legacy_actor_dim"),schema.get("student_lower_dim"),schema.get("critic_dim"))==(575,581,128))) else "FAIL","load_mode":"ADAPTER_RESUME","checkpoint_role":payload.get("checkpoint_role"),"checkpoint_path":str(ck),"checkpoint_sha256":csha,"source_adapter_update":50,"low_lr_branch_update":0,"adapter_lr":2.5e-5,"adapter_optimizer_state_empty":not bool(fresh),"adapter_optimizer_lr_pass":lr_pass,"source_adapter_optimizer_lr":source_optimizer_lr,"critic_lr":1e-4,"action_roundtrip_max_abs_error":float((a1-a2).abs().max()),"action_roundtrip_pass":f==f2 and float((a1-a2).abs().max())<=1e-6,"schema":schema,"base_state_sha256":contract["base_state_sha256"],"parent_model100_sha256":MODEL100_SHA,"forbidden_checkpoint_scan_pass":forbidden_pass,"prelaunch_resource_pass":resource,"prelaunch_gpu_compute":g,"prelaunch_tmux_sessions":tm,"prelaunch_old_workers":old,"adapter50_gate_valid":bool(gate.get("valid")),"student_manifest_valid":bool(manifest.get("result_complete_all") and manifest.get("valid_cases")==9),"adapter75_loaded":False,"critic_optimizer_resume_required":True}
+ a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n"); return 0 if out["status"]=="PASS" else 1
+if __name__=="__main__":raise SystemExit(main())

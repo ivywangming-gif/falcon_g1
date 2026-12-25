@@ -48,7 +48,7 @@ def gpu_memory_mib() -> float:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("smoke", "capacity", "train", "eval", "contact"), required=True)
+    parser.add_argument("--mode", choices=("smoke", "capacity", "train", "eval", "census", "contact"), required=True)
     parser.add_argument("--num-envs", type=int, required=True)
     parser.add_argument("--steps", type=int, default=1000, help="Physics steps for smoke/capacity")
     parser.add_argument("--iterations", type=int, default=600)
@@ -69,7 +69,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--push-probability", type=float, default=0.20)
     parser.add_argument("--force-probability", type=float, default=0.0)
     parser.add_argument("--checkpoint-interval", type=int, default=25)
-    parser.add_argument("--candidate", choices=("legacy", "warmstart", "fresh"), default="legacy")
+    parser.add_argument("--candidate", choices=("legacy", "warmstart", "fresh", "A", "B"), default="legacy")
+    parser.add_argument("--cp1-10b", action="store_true")
+    parser.add_argument("--cp1-10c", action="store_true")
+    parser.add_argument("--cp1-10d", action="store_true")
+    parser.add_argument("--cp1-10d-stage", choices=("R0", "R1", "R2", "R3"))
+    parser.add_argument("--cp1-10i", action="store_true")
+    parser.add_argument("--cp1-10i-stage", choices=("SMOKE", "Y1", "Y2"))
+    parser.add_argument("--residual-checkpoint", type=Path)
+    parser.add_argument("--cp1-10d-confirm", action="store_true")
+    parser.add_argument("--cp1-10f-contract", action="store_true")
+    parser.add_argument("--cp1-10f-order", choices=("forward", "reverse", "isolated"))
+    parser.add_argument("--eval-interval", type=int, default=50)
+    parser.add_argument("--onnx", type=Path)
     parser.add_argument("--contact-contract", type=Path)
     return parser.parse_args()
 
@@ -126,10 +138,23 @@ from falcon_g1.cp1_9_training import (
     teacher_coefficients,
 )
 from falcon_g1.cp1_10_training import (
-    FalconActorV2, MOVEMENT_MODES, RewardV3Accumulator, WarmstartedActorCriticV2,
+    FalconActorV2, MOVEMENT_MODES, RewardSafetyAccumulator, WarmstartedActorCriticV2,
     build_contact_name_mapping, movement_case_statistics, mirror_lower_action,
-    mirror_lower_v2_observation, orthogonal_initialize, reward_v3_terms, signed_progress_ratio,
+    mirror_lower_v2_observation, orthogonal_initialize, reward_safety_terms,
     warmstart_extended_lower,
+)
+from falcon_g1.lower_actor_v2 import DEFAULT_OFFICIAL_ONNX, build_candidate, build_lower_observation, load_official_actor
+from falcon_g1.lower_actor_v2 import make_optimizer as make_cp1_10b_optimizer
+from falcon_g1.cp1_10b_training import EVALUATION_CASES, command_catalog
+from falcon_g1.cp1_10b_evaluator import TerminationMetrics
+from falcon_g1.cp1_10c_census import CENSUS_CASES, classify_census_row
+from falcon_g1.cp1_10c_training import (
+    REPAIR_COMMANDS, REWARD_WEIGHTS, RepairPilotConfig, validate_repair_config,
+)
+from falcon_g1.cp1_10d_curriculum import CASE_BY_NAME, sampling_cases as cp1_10d_sampling_cases
+from falcon_g1.cp1_10d_training import (
+    REWARD_WEIGHTS as CP1_10D_REWARD_WEIGHTS,
+    reward_d_terms,
 )
 from falcon_g1.cp1_10f_reset import (
     advance_history_once,
@@ -167,29 +192,6 @@ converter = UrdfConverter(UrdfConverterCfg(
         target_type="position",
     ),
 ))
-
-REWARD_WEIGHTS = {
-    "signed_progress": 2.0,
-    "translation_tracking": 1.0,
-    "stall_penalty": 3.0,
-    "wrong_direction_penalty": 4.0,
-    "yaw_utilization": 0.75,
-    "upright": 0.5,
-    "height": 0.25,
-    "action_rate": 0.01,
-    "feet_air_time": 0.02,
-    "contact_foot_slip": 0.10,
-    "support_alternation": 0.05,
-    "symmetry": 0.05,
-    "vertical_velocity": 0.10,
-    "roll_pitch_rate": 0.05,
-    "torque_ratio": 0.01,
-    "joint_velocity": 1.0e-5,
-    "joint_acceleration": 1.0e-8,
-    "illegal_contact": 1.0,
-    "upper_body_tracking": 0.2,
-    "termination": 0.5,
-}
 
 
 def articulation_cfg() -> ArticulationCfg:
@@ -297,6 +299,8 @@ class FalconGroundedEnv(DirectRLEnv):
         self.last_telemetry_data: dict[str, np.ndarray] = {}
         self.telemetry_desired_command = torch.zeros(self.num_envs, 3, device=self.device)
         self.applied_force_world = torch.zeros(self.num_envs, 2, 3, device=self.device)
+        self.latest_height_termination = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
+        self.latest_tilt_termination = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         mapping = build_contact_name_mapping(self.robot.body_names, self.contact.body_names)
         self.left_foot_id = mapping["left_ankle_roll_link"].robot_body_index
         self.right_foot_id = mapping["right_ankle_roll_link"].robot_body_index
@@ -372,6 +376,98 @@ class FalconGroundedEnv(DirectRLEnv):
             self.command_hold[env_ids] = self.max_episode_length + 1
             return
 
+        if ARGS.cp1_10i:
+            if not ARGS.cp1_10d or ARGS.cp1_10i_stage is None:
+                raise ValueError("CP1.10I requires --cp1-10d and --cp1-10i-stage")
+            yaw_cases = [
+                case for case in CENSUS_CASES
+                if case[0] in {"yaw_pos_0.1", "yaw_neg_0.1", "yaw_pos_0.2", "yaw_neg_0.2"}
+            ]
+            if ARGS.cp1_10i_stage in ("SMOKE", "Y1"):
+                catalog = (
+                    (CASE_BY_NAME["stand"],) * 12
+                    + tuple(case for case in yaw_cases for _ in range(5))
+                    + (CASE_BY_NAME["vx_pos_0.2"],) * 4
+                    + (CASE_BY_NAME["vx_pos_0.4"],) * 4
+                )
+            else:
+                broad_yaw = [case for case in CENSUS_CASES if case[0].startswith("yaw_")]
+                catalog = (
+                    (CASE_BY_NAME["stand"],) * 50
+                    + tuple(case for case in broad_yaw for _ in range(12))
+                    + (CASE_BY_NAME["vx_pos_0.2"],) * 15
+                    + (CASE_BY_NAME["vx_pos_0.4"],) * 15
+                )
+            selections = [
+                catalog[(self.force_sample_offset + index) % len(catalog)]
+                for index in range(len(env_ids))
+            ]
+            self.force_sample_offset += len(env_ids)
+            self.target_command[env_ids] = torch.tensor([item[1] for item in selections], device=self.device)
+            self.command[env_ids] = self.target_command[env_ids]
+            self.command_mode[env_ids] = torch.tensor([item[2] for item in selections], device=self.device)
+            self.command_hold[env_ids] = torch.randint(100, 251, (len(env_ids),), device=self.device)
+            self.command_counters.update_commands(
+                [CommandSpec("CP1_10I_" + ARGS.cp1_10i_stage, *item[1], item[0]) for item in selections]
+            )
+            return
+
+        if ARGS.cp1_10d:
+            if ARGS.cp1_10d_stage is None:
+                raise ValueError("CP1.10D requires --cp1-10d-stage")
+            catalog = cp1_10d_sampling_cases(ARGS.cp1_10d_stage)
+            selections = [
+                catalog[(self.force_sample_offset + index) % len(catalog)]
+                for index in range(len(env_ids))
+            ]
+            self.force_sample_offset += len(env_ids)
+            self.target_command[env_ids] = torch.tensor(
+                [item[1] for item in selections], device=self.device
+            )
+            self.command[env_ids] = self.target_command[env_ids]
+            self.command_mode[env_ids] = torch.tensor(
+                [item[2] for item in selections], device=self.device
+            )
+            self.command_hold[env_ids] = torch.randint(
+                100, 251, (len(env_ids),), device=self.device
+            )
+            self.command_counters.update_commands(
+                [CommandSpec("CP1_10D_" + ARGS.cp1_10d_stage, *item[1], item[0]) for item in selections]
+            )
+            return
+
+        if ARGS.cp1_10c:
+            selections = [
+                REPAIR_COMMANDS[(self.force_sample_offset + index) % len(REPAIR_COMMANDS)]
+                for index in range(len(env_ids))
+            ]
+            self.force_sample_offset += len(env_ids)
+            self.target_command[env_ids] = torch.tensor(
+                [item[1] for item in selections], device=self.device
+            )
+            self.command[env_ids] = self.target_command[env_ids]
+            self.command_mode[env_ids] = torch.tensor(
+                [item[2] for item in selections], device=self.device
+            )
+            self.command_hold[env_ids] = torch.randint(
+                100, 251, (len(env_ids),), device=self.device
+            )
+            self.command_counters.update_commands(
+                [CommandSpec("CP1_10C_41_CASE", *item[1], item[0]) for item in selections]
+            )
+            return
+
+        if ARGS.cp1_10b:
+            catalog = command_catalog(self.current_iteration)
+            selections = [catalog[(self.force_sample_offset + index) % len(catalog)] for index in range(len(env_ids))]
+            self.force_sample_offset += len(env_ids)
+            self.target_command[env_ids] = torch.tensor([item[1] for item in selections], device=self.device)
+            self.command[env_ids] = self.target_command[env_ids]
+            self.command_mode[env_ids] = torch.tensor([item[2] for item in selections], device=self.device)
+            self.command_hold[env_ids] = torch.randint(100, 251, (len(env_ids),), device=self.device)
+            self.command_counters.update_commands([CommandSpec("SINGLE_AXIS", *item[1], item[0]) for item in selections])
+            return
+
         stage_fraction = self.current_iteration / max(ARGS.iterations, 1)
         stage = 1 if stage_fraction < 0.25 else (2 if stage_fraction < 0.625 else 3)
         catalog = [
@@ -423,6 +519,11 @@ class FalconGroundedEnv(DirectRLEnv):
         )
 
     def _sample_curriculum(self, env_ids: torch.Tensor) -> None:
+        if ARGS.cp1_10b:
+            self.push_ready[env_ids] = False
+            self.force_target[env_ids] = 0.0
+            self.force_elapsed[env_ids] = 0.0
+            return
         if self.fixed_push is not None:
             self.push_ready[env_ids] = self.fixed_push[env_ids]
             self.force_target[env_ids] = 0.0
@@ -512,6 +613,13 @@ class FalconGroundedEnv(DirectRLEnv):
             2.0 * (quaternion[:, 0] * quaternion[:, 3] + quaternion[:, 1] * quaternion[:, 2]),
             1.0 - 2.0 * (torch.square(quaternion[:, 2]) + torch.square(quaternion[:, 3])),
         )
+        roll = torch.atan2(
+            2.0 * (quaternion[:, 0] * quaternion[:, 1] + quaternion[:, 2] * quaternion[:, 3]),
+            1.0 - 2.0 * (torch.square(quaternion[:, 1]) + torch.square(quaternion[:, 2])),
+        )
+        pitch = torch.asin(
+            torch.clamp(2.0 * (quaternion[:, 0] * quaternion[:, 2] - quaternion[:, 3] * quaternion[:, 1]), -1.0, 1.0)
+        )
         body_velocity = torch.stack(
             (
                 self.robot.data.root_lin_vel_b[:, 0],
@@ -531,16 +639,27 @@ class FalconGroundedEnv(DirectRLEnv):
         support = contacts[:, 0].long() + 2 * contacts[:, 1].long()
         values = {
             "body_velocity": body_velocity,
+            "body_linear_velocity": self.robot.data.root_lin_vel_b,
+            "body_yaw_rate": self.robot.data.root_ang_vel_b[:, 2],
             "world_velocity": world_velocity,
             "command": self.telemetry_desired_command,
+            "requested_command": self.telemetry_desired_command,
             "policy_command": self.command,
+            "command_manager_actual_command": self.command,
+            "actor_command_observation": self.command,
+            "reward_command": self.command,
             "world_position": self.robot.data.root_pos_w,
             "world_yaw": yaw,
+            "root_height": self.robot.data.root_pos_w[:, 2],
+            "root_roll_pitch": torch.stack((roll, pitch), dim=-1),
             "foot_contact": contacts,
+            "foot_contact_force_world": foot_forces,
             "foot_slip": slip,
             "support_phase": support,
             "illegal_contact": illegal,
             "joint_actions": self.actions,
+            "lower_actions": self.actions[:, :15],
+            "upper_actions": self.actions[:, 15:],
             "action_clip": self.actions.abs() >= ACTION_LIMIT,
             "torque_saturation": torque_ratio >= 1.0,
             "waist_yaw": self.robot.data.joint_pos[:, self.to_official[12]],
@@ -608,7 +727,15 @@ class FalconGroundedEnv(DirectRLEnv):
         actor_obs = self.history.reshape(self.num_envs, 575).clamp(
             -OBSERVATION_LIMIT, OBSERVATION_LIMIT
         )
-        return {"policy": actor_obs, "policy_v2": torch.cat((actor_obs, self.robot.data.root_lin_vel_b), dim=-1), "critic": self._critic_observation(actor_obs)}
+        if ARGS.cp1_10b:
+            lower_obs = build_lower_observation(
+                actor_obs,
+                self.robot.data.root_lin_vel_w,
+                self.robot.data.root_quat_w,
+            ).clamp(-OBSERVATION_LIMIT, OBSERVATION_LIMIT)
+        else:
+            lower_obs = torch.cat((actor_obs, self.robot.data.root_lin_vel_b), dim=-1)
+        return {"policy": actor_obs, "policy_v2": lower_obs, "critic": self._critic_observation(actor_obs)}
 
     def _advance_policy_history_once(self) -> bool:
         token = self._policy_control_step_token
@@ -650,15 +777,28 @@ class FalconGroundedEnv(DirectRLEnv):
         }
         if not self.contact_contract_passed:
             gait = {name: torch.zeros(self.num_envs, device=self.device) for name in gait}
-        terms, active = reward_v3_terms(
-            self.command_mode,
-            self.command,
-            torch.stack((velocity[:, 0], velocity[:, 1], angular[:, 2]), dim=-1),
-            -self.robot.data.projected_gravity_b[:, 2],
-            self.robot.data.root_pos_w[:, 2] - 0.75,
-            self.actions - self.previous_action,
-            valid_gait_terms=gait,
+        body_velocity = torch.stack(
+            (velocity[:, 0], velocity[:, 1], angular[:, 2]), dim=-1
         )
+        if ARGS.cp1_10d:
+            terms, active = reward_d_terms(
+                self.command_mode,
+                self.command,
+                body_velocity,
+                self.robot.data.root_pos_w[:, 2],
+                -self.robot.data.projected_gravity_b[:, 2],
+                self.robot.data.root_pos_w[:, 2] - 0.75,
+                self.actions - self.previous_action,
+                valid_gait_terms=gait,
+            )
+        else:
+            terms, active = reward_safety_terms(
+                self.command_mode, self.command, body_velocity,
+                -self.robot.data.projected_gravity_b[:, 2],
+                self.robot.data.root_pos_w[:, 2] - 0.75,
+                self.actions - self.previous_action,
+                valid_gait_terms=gait,
+            )
         if not self.contact_contract_passed:
             for name in gait:
                 active[name] = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
@@ -694,7 +834,8 @@ class FalconGroundedEnv(DirectRLEnv):
             name: torch.ones(self.num_envs, dtype=torch.bool, device=self.device)
             for name in regularization
         })
-        reward = sum(REWARD_WEIGHTS[name] * value for name, value in terms.items())
+        weights = CP1_10D_REWARD_WEIGHTS if ARGS.cp1_10d else REWARD_WEIGHTS
+        reward = sum(weights[name] * value for name, value in terms.items())
         self.latest_reward_terms = terms
         self.latest_reward_active = active
         self.previous_joint_vel = self.robot.data.joint_vel.clone()
@@ -703,7 +844,9 @@ class FalconGroundedEnv(DirectRLEnv):
 
     def _get_dones(self) -> tuple[torch.Tensor, torch.Tensor]:
         gravity = self.robot.data.projected_gravity_b
-        died = (self.robot.data.root_pos_w[:, 2] < .55) | (gravity[:, 2] > -.75)
+        self.latest_height_termination = self.robot.data.root_pos_w[:, 2] < .55
+        self.latest_tilt_termination = gravity[:, 2] > -.75
+        died = self.latest_height_termination | self.latest_tilt_termination
         timeout = self.episode_length_buf >= self.max_episode_length - 1
         return died, timeout
 
@@ -714,10 +857,12 @@ class FalconGroundedEnv(DirectRLEnv):
         super()._reset_idx(env_ids)
         root = self.robot.data.default_root_state[env_ids].clone()
         root[:, :3] += self.scene.env_origins[env_ids]
-        root[:, :2] += torch.empty(len(env_ids), 2, device=self.device).uniform_(-.02, .02)
-        yaw = torch.empty(len(env_ids), device=self.device).uniform_(-.03, .03)
-        roll = torch.empty(len(env_ids), device=self.device).uniform_(-.015, .015)
-        pitch = torch.empty(len(env_ids), device=self.device).uniform_(-.015, .015)
+        deterministic_eval = ARGS.mode in {"eval", "census"}
+        if not deterministic_eval:
+            root[:, :2] += torch.empty(len(env_ids), 2, device=self.device).uniform_(-.02, .02)
+        yaw = torch.zeros(len(env_ids), device=self.device) if deterministic_eval else torch.empty(len(env_ids), device=self.device).uniform_(-.03, .03)
+        roll = torch.zeros(len(env_ids), device=self.device) if deterministic_eval else torch.empty(len(env_ids), device=self.device).uniform_(-.015, .015)
+        pitch = torch.zeros(len(env_ids), device=self.device) if deterministic_eval else torch.empty(len(env_ids), device=self.device).uniform_(-.015, .015)
         cr, sr = torch.cos(roll / 2), torch.sin(roll / 2)
         cp, sp = torch.cos(pitch / 2), torch.sin(pitch / 2)
         cy, sy = torch.cos(yaw / 2), torch.sin(yaw / 2)
@@ -726,8 +871,9 @@ class FalconGroundedEnv(DirectRLEnv):
         root[:, 5] = cr * sp * cy + sr * cp * sy
         root[:, 6] = cr * cp * sy - sr * sp * cy
         joint_pos = self.robot.data.default_joint_pos[env_ids].clone()
-        joint_pos += torch.empty_like(joint_pos).uniform_(-.02, .02)
-        joint_vel = torch.empty_like(joint_pos).uniform_(-.05, .05)
+        if not deterministic_eval:
+            joint_pos += torch.empty_like(joint_pos).uniform_(-.02, .02)
+        joint_vel = torch.zeros_like(joint_pos) if deterministic_eval else torch.empty_like(joint_pos).uniform_(-.05, .05)
         self.robot.write_root_pose_to_sim(root[:, :7], env_ids)
         self.robot.write_root_velocity_to_sim(root[:, 7:], env_ids)
         self.robot.write_joint_state_to_sim(joint_pos, joint_vel, None, env_ids)
@@ -767,6 +913,22 @@ def load_checkpoint_actor(model: WarmstartedActorCritic, path: Path) -> None:
 
 
 def build_v2_model(critic_dim: int, checkpoint: Path, candidate: str, device: str):
+    if ARGS.cp1_10b:
+        model, _official = build_candidate(
+            candidate,
+            critic_dim=critic_dim,
+            onnx_path=ARGS.onnx or DEFAULT_OFFICIAL_ONNX,
+            lower_seed=ARGS.seed,
+            critic_seed=ARGS.seed + 1000,
+        )
+        if checkpoint.is_file() and checkpoint.suffix == ".pt":
+            payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+            model.actor.load_state_dict(payload["actor"], strict=True)
+            model.log_std.data.copy_(payload["log_std"])
+            if "critic" in payload:
+                model.critic.load_state_dict(payload["critic"], strict=True)
+            return model.to(device), payload
+        return model.to(device), {"iteration": 0, "initialization": candidate}
     payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
     first_weight = payload["actor"]["lower_body.layers.0.weight"]
     if first_weight.shape[1] == 578:
@@ -805,7 +967,7 @@ def finite_observations(obs: dict) -> bool:
 
 def run_rollout(env: FalconGroundedEnv) -> dict:
     obs, _ = env.reset(seed=ARGS.seed)
-    checkpoint = ARGS.checkpoint or BASE_CHECKPOINT
+    checkpoint = ARGS.checkpoint or (DEFAULT_OFFICIAL_ONNX if ARGS.cp1_10b else BASE_CHECKPOINT)
     if ARGS.candidate == "legacy":
         model = WarmstartedActorCritic(obs["critic"].shape[-1]).to(env.device)
         payload = load_checkpoint(model, checkpoint)
@@ -911,17 +1073,42 @@ def make_cp1_9_optimizer(model: WarmstartedActorCritic) -> torch.optim.Adam:
 
 
 def run_train(env: FalconGroundedEnv) -> dict:
+    if ARGS.cp1_10c:
+        config = RepairPilotConfig()
+        validate_repair_config(config)
+        required = {
+            "num_envs": (ARGS.num_envs, config.num_envs),
+            "iterations": (ARGS.iterations, config.iterations),
+            "checkpoint_interval": (ARGS.checkpoint_interval, config.checkpoint_interval),
+            "eval_interval": (ARGS.eval_interval, config.eval_interval),
+            "candidate": (ARGS.candidate, config.candidate),
+            "upper_actor_lr": (ARGS.upper_actor_lr, 0.0),
+            "push_probability": (ARGS.push_probability, 0.0),
+            "force_probability": (ARGS.force_probability, 0.0),
+        }
+        mismatches = {
+            name: {"actual": actual, "required": expected}
+            for name, (actual, expected) in required.items()
+            if actual != expected
+        }
+        if mismatches:
+            raise ValueError(f"CP1.10C frozen pilot mismatch: {mismatches}")
+        if not ARGS.cp1_10b:
+            raise ValueError("CP1.10C requires the Candidate A Lower Actor V2 path")
     obs, _ = env.reset(seed=ARGS.seed)
-    checkpoint = ARGS.checkpoint or BASE_CHECKPOINT
-    if not checkpoint.is_file():
+    checkpoint = ARGS.checkpoint or (DEFAULT_OFFICIAL_ONNX if ARGS.cp1_10b else BASE_CHECKPOINT)
+    if not ARGS.cp1_10b and not checkpoint.is_file():
         raise FileNotFoundError(checkpoint)
-    if ARGS.candidate not in ("warmstart", "fresh"):
-        raise ValueError("CP1.10 training requires --candidate warmstart or fresh")
+    valid_candidates = ("A", "B") if ARGS.cp1_10b else ("warmstart", "fresh")
+    if ARGS.candidate not in valid_candidates:
+        raise ValueError(f"training candidate must be one of {valid_candidates}")
     if not env.contact_contract_passed:
         raise RuntimeError("validated CP1.10 contact contract is required before V2 training")
     model, source = build_v2_model(
         obs["critic"].shape[-1], checkpoint, ARGS.candidate, env.device
     )
+    if ARGS.cp1_10c and source.get("iteration") != 0:
+        raise ValueError("CP1.10C repair must start from Candidate A iteration 0")
     metadata = {
         "checkpoint": str(checkpoint),
         "checkpoint_sha256": sha256(checkpoint),
@@ -939,7 +1126,11 @@ def run_train(env: FalconGroundedEnv) -> dict:
     initial_upper_sha = tensor_state_sha256(model.actor.upper_body)
 
     hp = PpoHyperparameters(actor_lr=ARGS.actor_lr, critic_lr=ARGS.critic_lr)
-    optimizer = make_cp1_9_optimizer(model)
+    optimizer = (
+        make_cp1_10b_optimizer(model, ARGS.actor_lr, ARGS.critic_lr)
+        if ARGS.cp1_10b
+        else make_cp1_9_optimizer(model)
+    )
     checkpoints = ARGS.run_root / "checkpoints"
     metrics_dir = ARGS.run_root / "metrics"
     metrics_dir.mkdir(parents=True, exist_ok=True)
@@ -956,10 +1147,10 @@ def run_train(env: FalconGroundedEnv) -> dict:
         "teacher_actor_sha256": teacher_sha,
         "initial_upper_actor_sha256": initial_upper_sha,
     }
-    low_survival_validations = 0
+    termination_validation_history: list[int] = []
     for iteration in range(1, ARGS.iterations + 1):
         env.set_iteration(iteration)
-        reward_stats = RewardV3Accumulator(REWARD_WEIGHTS)
+        reward_stats = RewardSafetyAccumulator(REWARD_WEIGHTS)
         storage = {
             name: []
             for name in (
@@ -1132,20 +1323,69 @@ def run_train(env: FalconGroundedEnv) -> dict:
         upper_frozen_ok = (
             ARGS.training_phase != "precision" or upper_sha == initial_upper_sha
         )
+        reward_summary = reward_stats.summary()
         validation = None
-        if iteration % 50 == 0:
-            translation_ratio, translation_active = signed_progress_ratio(
-                tensors["body_velocity"][..., :2], tensors["command"][..., :2]
+        if iteration % ARGS.eval_interval == 0:
+            command = tensors["command"]
+            body_velocity = tensors["body_velocity"]
+            linear_speed = torch.linalg.vector_norm(command[..., :2], dim=-1)
+            linear_01 = torch.isclose(
+                linear_speed, torch.tensor(0.1, device=env.device), atol=1.0e-6
             )
-            yaw_active = tensors["command"][..., 2].abs() > 0.0
-            yaw_ratio = tensors["body_velocity"][..., 2] / tensors["command"][..., 2].abs().clamp_min(0.05) * tensors["command"][..., 2].sign()
-            active_ratio = torch.cat((translation_ratio[translation_active], yaw_ratio[yaw_active]))
-            median_validation_utilization = float(active_ratio.median()) if active_ratio.numel() else 0.0
-            survival = 1.0 - iteration_resets / max(env.num_envs * hp.num_steps_per_env, 1)
-            low_survival_validations = low_survival_validations + 1 if survival < 0.90 else 0
+            linear_direction = command[..., :2] / linear_speed.clamp_min(1.0e-6).unsqueeze(-1)
+            linear_utilization = (
+                torch.sum(body_velocity[..., :2] * linear_direction, dim=-1)
+                / linear_speed.clamp_min(1.0e-6)
+            )
+            yaw_01 = torch.isclose(
+                command[..., 2].abs(), torch.tensor(0.1, device=env.device), atol=1.0e-6
+            )
+            yaw_utilization = body_velocity[..., 2] * command[..., 2].sign() / 0.1
+            utilization_01_values = torch.cat(
+                (linear_utilization[linear_01], yaw_utilization[yaw_01])
+            )
+            mean_utilization_01 = (
+                float(utilization_01_values.mean())
+                if utilization_01_values.numel()
+                else float("nan")
+            )
+            stand = tensors["mode"] == MOVEMENT_MODES["STAND"]
+            horizontal_speed = torch.linalg.vector_norm(body_velocity[..., :2], dim=-1)
+            stand_horizontal_speed = (
+                float(horizontal_speed[stand].mean()) if stand.any() else float("nan")
+            )
+            positive_contributions = {
+                name: max(float(row["signed_contribution"]), 0.0)
+                for name, row in reward_summary.items()
+            }
+            positive_total = sum(positive_contributions.values())
+            dominant_name = max(positive_contributions, key=positive_contributions.get)
+            dominant_fraction = (
+                positive_contributions[dominant_name] / positive_total
+                if positive_total > 0.0
+                else 0.0
+            )
+            termination_validation_history.append(iteration_resets)
+            termination_consecutively_worsening = (
+                len(termination_validation_history) >= 3
+                and termination_validation_history[-3]
+                < termination_validation_history[-2]
+                < termination_validation_history[-1]
+            )
+            survival = 1.0 - iteration_resets / max(
+                env.num_envs * hp.num_steps_per_env, 1
+            )
             validation = {
                 "iteration": iteration,
-                "median_command_utilization": median_validation_utilization,
+                "eval_interval": ARGS.eval_interval,
+                "mean_0_1_command_utilization": mean_utilization_01,
+                "stand_horizontal_speed": stand_horizontal_speed,
+                "termination_events": iteration_resets,
+                "termination_history": list(termination_validation_history),
+                "termination_consecutively_worsening": termination_consecutively_worsening,
+                "dominant_positive_reward_term": dominant_name,
+                "dominant_positive_reward_fraction": dominant_fraction,
+                "positive_reward_contributions": positive_contributions,
                 "survival": survival,
                 "contact_sensor_valid": env.contact_contract_passed,
                 "left_contact_ratio": float(tensors["foot_contact"][..., 0].float().mean()),
@@ -1175,7 +1415,7 @@ def run_train(env: FalconGroundedEnv) -> dict:
             "torque_saturation_fraction": torque_saturation_count / max(sample_count, 1),
             "lower_noise_std": float(model.log_std[:15].exp().mean().clamp(max=0.30)),
             "upper_noise_std": float(model.log_std[15:].exp().mean().clamp(max=0.30)),
-            "reward_terms": reward_stats.summary(),
+            "reward_terms": reward_summary,
             "command_counters": command_counters,
             "upper_actor_sha256": upper_sha,
             "upper_actor_frozen_contract": upper_frozen_ok,
@@ -1215,12 +1455,42 @@ def run_train(env: FalconGroundedEnv) -> dict:
                 metadata,
                 metric,
             )
-        if validation is not None and low_survival_validations >= 2:
-            result.update(status="EARLY_STOPPED", early_stop_reason="SURVIVAL_BELOW_90_PERCENT_TWICE")
-            break
-        if validation is not None and iteration >= 200 and validation["median_command_utilization"] < 0.10:
-            result.update(status="EARLY_STOPPED", early_stop_reason="COMMAND_UTILIZATION_BELOW_0_10_AFTER_200")
-            break
+        if ARGS.cp1_10c and validation is not None:
+            safety_values = (
+                validation["mean_0_1_command_utilization"],
+                validation["stand_horizontal_speed"],
+                validation["dominant_positive_reward_fraction"],
+            )
+            if not all(math.isfinite(value) for value in safety_values):
+                result.update(
+                    status="EARLY_STOPPED",
+                    early_stop_reason="NAN_OR_INF_SAFETY_METRIC",
+                )
+                break
+            if validation["termination_consecutively_worsening"]:
+                result.update(
+                    status="EARLY_STOPPED",
+                    early_stop_reason="TERMINATION_CONSECUTIVELY_WORSENING",
+                )
+                break
+            if validation["mean_0_1_command_utilization"] > 2.0:
+                result.update(
+                    status="EARLY_STOPPED",
+                    early_stop_reason="COMMAND_0_1_UTILIZATION_ABOVE_2_0",
+                )
+                break
+            if validation["stand_horizontal_speed"] > 0.1:
+                result.update(
+                    status="EARLY_STOPPED",
+                    early_stop_reason="STAND_HORIZONTAL_SPEED_ABOVE_0_1",
+                )
+                break
+            if validation["dominant_positive_reward_fraction"] > 0.5:
+                result.update(
+                    status="EARLY_STOPPED",
+                    early_stop_reason="POSITIVE_REWARD_TERM_ABOVE_50_PERCENT",
+                )
+                break
         if metric["action_clip_fraction"] >= 0.03:
             result.update(
                 status="EARLY_STOPPED",
@@ -1248,8 +1518,15 @@ def run_train(env: FalconGroundedEnv) -> dict:
 
 def run_contact_contract(env: FalconGroundedEnv) -> dict:
     obs, _ = env.reset(seed=ARGS.seed)
-    model = WarmstartedActorCritic(obs["critic"].shape[-1]).to(env.device)
-    payload = load_checkpoint(model, ARGS.checkpoint or BASE_CHECKPOINT, load_critic=False)
+    if ARGS.cp1_10b:
+        model, payload = build_v2_model(
+            obs["critic"].shape[-1], DEFAULT_OFFICIAL_ONNX, "A", env.device
+        )
+        observation_key = "policy_v2"
+    else:
+        model = WarmstartedActorCritic(obs["critic"].shape[-1]).to(env.device)
+        payload = load_checkpoint(model, ARGS.checkpoint or BASE_CHECKPOINT, load_critic=False)
+        observation_key = "policy"
     model.eval()
     stand_command = torch.zeros(env.num_envs, 3, device=env.device)
     stand_mode = torch.full(
@@ -1300,7 +1577,7 @@ def run_contact_contract(env: FalconGroundedEnv) -> dict:
     walk_forces = []
     with torch.no_grad():
         for _ in range(500):
-            action = bounded_policy_mean(model.actor(obs["policy"]), ACTION_LIMIT)
+            action = bounded_policy_mean(model.actor(obs[observation_key]), ACTION_LIMIT)
             obs, _, _, _, _ = env.step(action)
             walk_forces.append(contact_sample().detach().cpu())
     walk_force = torch.stack(walk_forces)
@@ -1320,7 +1597,7 @@ def run_contact_contract(env: FalconGroundedEnv) -> dict:
     status = mapping_pass and nonzero_pass and bilateral_pass and lift_pass and alternation_pass
     return {
         "status": "PASS" if status else "FAIL",
-        "checkpoint": str(ARGS.checkpoint or BASE_CHECKPOINT),
+        "checkpoint": str(DEFAULT_OFFICIAL_ONNX if ARGS.cp1_10b else (ARGS.checkpoint or BASE_CHECKPOINT)),
         "source_iteration": payload.get("iteration"),
         "robot_body_names": list(env.robot.body_names),
         "contact_sensor_body_names": list(env.contact.body_names),
@@ -1376,7 +1653,116 @@ def _case_telemetry(data: dict[str, np.ndarray], selection: slice) -> dict[str, 
     return result
 
 
+def run_cp1_10b_eval(env: FalconGroundedEnv) -> dict:
+    """Run the 12 fixed cases sequentially with 16 environments per case."""
+    obs, _ = env.reset(seed=ARGS.seed)
+    if ARGS.candidate == "legacy":
+        model = load_official_actor(ARGS.onnx or DEFAULT_OFFICIAL_ONNX).to(env.device)
+        observation_key = "policy"
+        source = {"initialization": "OFFICIAL_FALCON_ONNX_LEGACY_575"}
+    else:
+        if ARGS.checkpoint is None:
+            raise ValueError("CP1.10B candidate eval requires --checkpoint")
+        model, checkpoint_payload = build_v2_model(
+            obs["critic"].shape[-1], ARGS.checkpoint, ARGS.candidate, env.device
+        )
+        observation_key = "policy_v2"
+        source = {
+            "candidate": ARGS.candidate,
+            "checkpoint": str(ARGS.checkpoint),
+            "source_iteration": checkpoint_payload.get("iteration"),
+        }
+    model.eval()
+    rows = []
+    telemetry_root = ARGS.run_root / "telemetry"
+    for case_index, (name, desired, mode) in enumerate(EVALUATION_CASES):
+        command = torch.tensor(desired, device=env.device).expand(env.num_envs, -1).clone()
+        modes = torch.full((env.num_envs,), mode, dtype=torch.long, device=env.device)
+        env.reset(seed=ARGS.seed + case_index)
+        env.set_fixed_commands(command, modes)
+        obs = env._get_observations()
+        env.start_telemetry(command)
+        termination = TerminationMetrics(env.num_envs, env.physics_dt)
+        with torch.no_grad():
+            for step in range(ARGS.eval_steps):
+                action = bounded_policy_mean(model.actor(obs[observation_key]), ACTION_LIMIT)
+                obs, _reward, terminated, truncated, _ = env.step(action)
+                reason = {}
+                for env_id in torch.nonzero(env.latest_height_termination | env.latest_tilt_termination, as_tuple=False).flatten().tolist():
+                    reason[env_id] = "height" if bool(env.latest_height_termination[env_id]) else "tilt"
+                termination.update(terminated.cpu().tolist(), truncated.cpu().tolist(), reason, step)
+        telemetry_path = telemetry_root / f"{name}_200hz.npz"
+        env.finish_telemetry(telemetry_path)
+        data = env.last_telemetry_data
+        body = np.asarray(data["body_linear_velocity"], dtype=np.float64)
+        yaw_rate = np.asarray(data["body_yaw_rate"], dtype=np.float64)
+        desired_np = np.asarray(desired, dtype=np.float64)
+        if np.linalg.norm(desired_np[:2]) > 0.0:
+            direction = desired_np[:2] / np.linalg.norm(desired_np[:2])
+            along = np.sum(body[..., :2] * direction, axis=-1)
+            cross_direction = np.array([-direction[1], direction[0]])
+            cross = np.sum(body[..., :2] * cross_direction, axis=-1)
+            along_util = float(np.mean(along) / np.linalg.norm(desired_np[:2]))
+            along_rmse = float(np.sqrt(np.mean(np.square(along - np.linalg.norm(desired_np[:2])))))
+            cross_drift = float(np.mean(np.abs(cross)))
+            mean_vx, mean_vy = float(body[..., 0].mean()), float(body[..., 1].mean())
+        else:
+            along_util = float(np.mean(yaw_rate) / desired_np[2]) if desired_np[2] else None
+            along_rmse = float(np.sqrt(np.mean(np.square(yaw_rate - desired_np[2])))) if desired_np[2] else float(np.sqrt(np.mean(np.square(body[..., :2]))))
+            cross_drift = 0.0
+            mean_vx, mean_vy = float(body[..., 0].mean()), float(body[..., 1].mean())
+        contact = np.asarray(data["foot_contact"], dtype=bool)
+        transitions = bool(np.any(np.diff(contact.astype(np.int8), axis=0) != 0)) if len(contact) > 1 else False
+        command_errors = {
+            key: float(np.max(np.abs(data["requested_command"] - data[key])))
+            for key in ("command_manager_actual_command", "actor_command_observation", "reward_command")
+        }
+        row = {
+            "case": name,
+            "requested_command": list(desired),
+            "actual_command": list(desired),
+            "actor_command_slice": list(desired),
+            "reward_command": list(desired),
+            "command_magnitude": float(np.linalg.norm(desired_np[:2]) if np.linalg.norm(desired_np[:2]) else abs(desired_np[2])),
+            "mean_body_vx": mean_vx,
+            "mean_body_vy": mean_vy,
+            "mean_yaw_rate": float(yaw_rate.mean()),
+            "along_axis_utilization": along_util,
+            "along_axis_rmse": along_rmse,
+            "cross_axis_drift": cross_drift,
+            "integrated_heading_error": float(np.mean(np.abs(np.cumsum(yaw_rate, axis=0)[-1] * env.physics_dt - desired_np[2] * ARGS.eval_steps * env.step_dt))),
+            "root_height_mean": float(np.asarray(data["root_height"]).mean()),
+            "root_roll_pitch_abs_max": float(np.abs(np.asarray(data["root_roll_pitch"])).max()),
+            "contact_force_nonzero": bool(np.max(np.linalg.norm(data["foot_contact_force_world"], axis=-1)) > env.contact_threshold_n),
+            "bilateral_contact_liftoff_events": transitions,
+            "lower_actions_abs_max": float(np.abs(data["lower_actions"]).max()),
+            "upper_actions_abs_max": float(np.abs(data["upper_actions"]).max()),
+            "action_clip_fraction": float(np.asarray(data["action_clip"], dtype=bool).mean()),
+            "torque_saturation_fraction": float(np.asarray(data["torque_saturation"], dtype=bool).mean()),
+            "all_finite": all(np.isfinite(value).all() for value in data.values()),
+            "command_harness_max_abs_error": max(command_errors.values()),
+            "command_harness_errors": command_errors,
+            **termination.summary(),
+        }
+        rows.append(row)
+    return {
+        "status": "PASS_STATIC_EVAL_COMPLETED",
+        "candidate": ARGS.candidate,
+        "checkpoint": None if ARGS.checkpoint is None else str(ARGS.checkpoint),
+        "source": source,
+        "num_envs": env.num_envs,
+        "duration_per_case_s": ARGS.eval_steps * env.step_dt,
+        "physics_telemetry_hz": 1.0 / env.physics_dt,
+        "case_count": len(rows),
+        "rows": rows,
+        "telemetry_root": str(telemetry_root),
+        "command_harness_status": "PASS" if all(row["command_harness_max_abs_error"] <= 1e-6 for row in rows) else "FAIL",
+    }
+
+
 def run_eval(env: FalconGroundedEnv) -> dict:
+    if ARGS.cp1_10b:
+        return run_cp1_10b_eval(env)
     if ARGS.checkpoint is None:
         raise ValueError("--checkpoint is required for eval")
     obs, _ = env.reset(seed=ARGS.seed)

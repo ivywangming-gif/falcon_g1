@@ -9,7 +9,6 @@ from typing import Mapping, Sequence
 import numpy as np
 import torch
 from torch import nn
-import torch.nn.functional as F
 
 from .cp1_6_actor import ActorBranch
 from .cp1_7_training import PrivilegedCritic
@@ -237,29 +236,28 @@ class WarmstartedActorCriticV2(nn.Module):
         return torch.distributions.Normal(mean, std)
 
 
-def signed_progress_ratio(
-    base_linear_velocity_body_xy: torch.Tensor,
-    command_xy: torch.Tensor,
+def bounded_velocity_tracking(
+    command: torch.Tensor,
+    body_velocity: torch.Tensor,
+    linear_bandwidth: float = 0.25,
+    yaw_bandwidth: float = 0.25,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    if base_linear_velocity_body_xy.shape != command_xy.shape or command_xy.shape[-1] != 2:
-        raise ValueError("velocity and command must share shape ending in two")
-    speed = torch.linalg.vector_norm(command_xy, dim=-1)
-    active = speed > 0.0
-    direction = command_xy / speed.clamp_min(0.05).unsqueeze(-1)
-    along = torch.sum(base_linear_velocity_body_xy * direction, dim=-1)
-    ratio = along / speed.clamp_min(0.05)
-    return torch.where(active, ratio, torch.zeros_like(ratio)), active
+    """Return bounded vector-linear and independent yaw tracking kernels."""
+    if command.shape != body_velocity.shape or command.shape[-1] != 3:
+        raise ValueError("command and body_velocity must share shape ending in three")
+    if linear_bandwidth <= 0.0 or yaw_bandwidth <= 0.0:
+        raise ValueError("tracking bandwidths must be positive")
+    linear_error_sq = torch.sum(
+        torch.square(body_velocity[..., :2] - command[..., :2]), dim=-1
+    )
+    yaw_error_sq = torch.square(body_velocity[..., 2] - command[..., 2])
+    return (
+        torch.exp(-linear_error_sq / (linear_bandwidth * linear_bandwidth)),
+        torch.exp(-yaw_error_sq / (yaw_bandwidth * yaw_bandwidth)),
+    )
 
 
-def stall_penalty(progress_ratio: torch.Tensor, active: torch.Tensor) -> torch.Tensor:
-    return -torch.square(F.relu(0.50 - progress_ratio)) * active.to(progress_ratio.dtype)
-
-
-def wrong_direction_penalty(progress_ratio: torch.Tensor, active: torch.Tensor) -> torch.Tensor:
-    return -torch.square(F.relu(-progress_ratio)) * active.to(progress_ratio.dtype)
-
-
-def reward_v3_terms(
+def reward_safety_terms(
     mode: torch.Tensor,
     command: torch.Tensor,
     body_velocity: torch.Tensor,
@@ -268,31 +266,30 @@ def reward_v3_terms(
     action_rate: torch.Tensor,
     valid_gait_terms: Mapping[str, torch.Tensor] | None = None,
 ) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
-    """Build mode-aware terms; gait terms remain disabled until telemetry is valid."""
+    """Build the bounded CP1.10C reward terms and their activation masks."""
     if command.shape != body_velocity.shape or command.shape[-1] != 3:
         raise ValueError("command and body_velocity must share shape N x 3")
-    ratio, translation_active = signed_progress_ratio(body_velocity[..., :2], command[..., :2])
-    yaw_active = command[..., 2].abs() > 0.0
     stand = mode == MOVEMENT_MODES["STAND"]
-    walk = ~stand
-    tracking_error = torch.linalg.vector_norm(body_velocity[..., :2] - command[..., :2], dim=-1)
-    yaw_ratio = torch.where(yaw_active, body_velocity[..., 2] / command[..., 2].abs().clamp_min(0.05) * command[..., 2].sign(), torch.zeros_like(command[..., 2]))
+    moving = ~stand
+    linear_tracking, yaw_tracking = bounded_velocity_tracking(command, body_velocity)
     terms = {
-        "signed_progress": ratio * translation_active.float(),
-        "translation_tracking": torch.exp(-torch.square(tracking_error / 0.25)) * walk.float(),
-        "stall_penalty": stall_penalty(ratio, translation_active),
-        "wrong_direction_penalty": wrong_direction_penalty(ratio, translation_active),
-        "yaw_utilization": torch.clamp(yaw_ratio, -1.0, 1.0) * yaw_active.float(),
-        "upright": torch.square(projected_gravity_z) * (0.35 * walk.float() + stand.float()),
-        "height": -torch.square(base_height_error) * (0.35 * walk.float() + stand.float()),
+        "linear_velocity_tracking": linear_tracking * moving.float(),
+        "yaw_rate_tracking": yaw_tracking * moving.float(),
+        "stand_horizontal_speed_penalty": (
+            -torch.sum(torch.square(body_velocity[..., :2]), dim=-1) * stand.float()
+        ),
+        "stand_yaw_rate_penalty": -torch.square(body_velocity[..., 2]) * stand.float(),
+        "upright": torch.square(projected_gravity_z)
+        * (0.35 * moving.float() + stand.float()),
+        "height": -torch.square(base_height_error)
+        * (0.35 * moving.float() + stand.float()),
         "action_rate": -torch.square(action_rate).mean(dim=-1),
     }
     active = {
-        "signed_progress": translation_active,
-        "translation_tracking": walk,
-        "stall_penalty": translation_active & (ratio < 0.50),
-        "wrong_direction_penalty": translation_active & (ratio < 0.0),
-        "yaw_utilization": yaw_active,
+        "linear_velocity_tracking": moving,
+        "yaw_rate_tracking": moving,
+        "stand_horizontal_speed_penalty": stand,
+        "stand_yaw_rate_penalty": stand,
         "upright": torch.ones_like(stand),
         "height": torch.ones_like(stand),
         "action_rate": torch.ones_like(stand),
@@ -301,12 +298,12 @@ def reward_v3_terms(
         for name in ("feet_air_time", "contact_foot_slip", "support_alternation", "symmetry"):
             if name not in valid_gait_terms:
                 raise ValueError(f"missing valid gait reward term: {name}")
-            terms[name] = valid_gait_terms[name] * walk.float()
-            active[name] = walk
+            terms[name] = valid_gait_terms[name] * moving.float()
+            active[name] = moving
     return terms, active
 
 
-class RewardV3Accumulator:
+class RewardSafetyAccumulator:
     """Online reward distributions including contribution and active fractions."""
 
     def __init__(self, weights: Mapping[str, float]):

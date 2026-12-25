@@ -1,0 +1,34 @@
+{
+  "phase": "CP1_10_MOVEMENT_RECOVERY_AND_LOWER_BODY_V2",
+  "branch": "research/contact-primitive-library-35-38",
+  "frozen_head": "3f592cc791a858b6977453ccec912d02c5d2222e",
+  "official_g1_sanity": {
+    "task": "Isaac-Velocity-Flat-G1-v0",
+    "num_envs": 256,
+    "max_iterations": 300,
+    "external_force": false,
+    "push": false,
+    "commands": [[0.5, 0.0, 0.0], [0.0, 0.0, 0.25], [0.0, 0.0, -0.25]]
+  },
+  "candidate_a": {
+    "name": "WARMSTART_EXTENDED",
+    "num_envs": 512,
+    "iterations": 400,
+    "lower_input_dim": 578,
+    "upper_frozen": true
+  },
+  "candidate_b": {
+    "name": "FRESH_LOWER",
+    "num_envs": 512,
+    "iterations": 600,
+    "lower_input_dim": 578,
+    "upper_frozen": true
+  },
+  "validation_interval_iterations": 50,
+  "heldout_seed_count": 5,
+  "push_ready_continuation_max_iterations": 200,
+  "force_continuation_max_iterations": 300,
+  "ppo_before_physics_and_contact_gates": false,
+  "robot_base_command_is_box_body_twist": false,
+  "agile_dependency": false
+}

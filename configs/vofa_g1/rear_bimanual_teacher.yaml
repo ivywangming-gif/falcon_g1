@@ -1,0 +1,59 @@
+stage: V0_VOFA_G1_LOCAL_EXECUTOR_AUDIT
+training_enabled: false
+vision_or_depth_student: false
+
+planner:
+  input: [dx_box, dy_box, d_yaw_box, template_id]
+  templates: [REAR_BIMANUAL]
+  vofa_autonomous_box_side_switch: false
+  planner_owns_release_walk_reattach: true
+
+scene:
+  isaaclab: true
+  physics_dt_s: 0.005
+  falcon_control_dt_s: 0.02
+  box:
+    dynamic_rigid: true
+    dimensions_m: [1.4, 0.7, 0.8]
+    mass_kg: 5.0
+    ground_friction: 0.15
+    collision_enabled: true
+    kinematic_enabled: false
+    attach: false
+    ghost: false
+  minimum_feet_to_box_standoff_m: 0.195997
+
+teacher:
+  actor_observation_dim: 67
+  critic_observation_dim: 91
+  high_action_dim: 17
+  high_action: [delta_vx, delta_vy, delta_wz, delta_q_upper_14]
+  high_level_hz: 50
+
+falcon:
+  onnx_observation_dim: 575
+  onnx_action_dim: 29
+  nominal_command_vx_vy_wz: [0.3, 0.0, 0.0]
+  walking_mode: default
+  root_height_m: 0.75
+  waist_command_rad: [0.0, 0.0, 0.0]
+  upper_reference_field: ref_upper_dof_pos
+  action_scale: 0.25
+
+reward_interface:
+  vofa_confirmed:
+    bilateral_reach_harmonic: 1.25
+    object_goal_push: 2.5
+    command_smoothness: -1.0
+    object_balance: -0.5
+    upper_action_penalty: -0.5
+  reserved_project_terms:
+    local_goal_yaw_error: null
+    template_violation: null
+    illegal_nonhand_box_collision: null
+
+termination:
+  fall: true
+  illegal_nonhand_box_collision: true
+  numerical_invalid: true
+  timeout: true

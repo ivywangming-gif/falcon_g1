@@ -1,0 +1,52 @@
+phase: CP1_14_ONNX_INITIALIZED_NATIVE_LOWER_PRECISION_FINETUNE
+route: ONNX_INITIALIZED_NATIVE_LOWER_FINETUNE
+official_onnx: /root/autodl-tmp/robotics/falcon_sandbox/FALCON/sim2real/models/falcon/g1_29dof.onnx
+official_onnx_sha256: 8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0
+student:
+  legacy_observation_dim: 575
+  extra_observation_dim: 6
+  lower_action_dim: 15
+  architecture: Linear(575,512)+Linear(6,512,bias=false)->ELU->256->ELU->128->ELU->15
+  legacy_lr: 5.0e-6
+  precision_projection_lr: 1.0e-4
+  action_std: 0.05
+teacher:
+  lower_frozen: true
+  upper_frozen: true
+critic:
+  fresh: true
+  lr: 1.0e-4
+behavior:
+  teacher_action_weight_start: 1.0
+  teacher_action_weight_end: 0.25
+  l2sp_weight: 1.0e-4
+  command_resampling_s: 6.0
+  episode_horizon_s: 20.0
+  control_dt: 0.02
+  force_enabled: false
+  box_used: false
+curriculum:
+  updates_1_50: [stand, vx_pos_0.1, vx_neg_0.1, yaw_pos_0.1, yaw_neg_0.1]
+  updates_51_100: [stand, vx_pos_0.1, vx_neg_0.1, yaw_pos_0.1, yaw_neg_0.1, vx_pos_0.2, vx_neg_0.2, yaw_pos_0.2, yaw_neg_0.2]
+  forbidden: [vy, arc, magnitude_0.3, magnitude_0.4, magnitude_0.5, box, force]
+training:
+  smoke: {num_envs: 64, updates: 2}
+  capacity: {num_envs: 1024, updates: 2, oom_fallback: 512}
+  formal: {num_envs: 2048, updates: 100, num_steps_per_env: 128}
+  overnight: {num_envs: 2048, total_update: 1000, new_updates: 900, wall_clock_limit_s: 27000}
+checkpoints: [10, 25, 50, 75, 100]
+evaluations: [teacher_baseline_9case, student_update100_9case]
+
+logger_contract:
+  version: CP1.14S_FROZEN_MODULE_LOGGER_V1
+  actor_optimizer_keys: [lower_body]
+  critic_optimizer_keys: [lower_body, upper_body]
+  upper_body: {role: FROZEN_UPPER, trainable: false, optimizer_present: false, frozen: true}
+  teacher_lower: {role: FROZEN_TEACHER, trainable: false, optimizer_present: false, frozen: true}
+  lower_body:
+    role: STUDENT_LOWER
+    trainable: true
+    optimizer_present: true
+    legacy_lr: 5.0e-6
+    precision_projection_lr: 1.0e-4
+  critic: {role: CRITIC, trainable: true, optimizer_present: true, lr: 1.0e-4}

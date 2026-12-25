@@ -1,0 +1,43 @@
+# Personal CP1.13R override; official FALCON configs remain read-only.
+method: DUAL_AGENT_FROM_SCRATCH
+backend: FALCON_METHOD_ON_ISAACLAB_BACKEND
+phase: PHASE_A_NO_FORCE_PRECISION_LOCOMOTION
+official_exp: decoupled_locomotion_stand_height_waist_wbc_diff_force_ma_ppo_ma_env
+official_simulator: isaacsim
+robot_usd: /root/autodl-tmp/robotics/falcon-g1-access-push/.cache/cp1_13r/g1_usd/g1_29dof_fakehand.usd
+env_target: falcon_g1.cp1_13_falcon_backend.CP113PhaseANoForceTask
+algo_target: falcon_g1.cp1_13_falcon_backend.CP113FreshPPOMultiActorCritic
+force:
+  apply_force_in_physics_step: false
+  random_force_prob: 0.0
+  update_apply_force_phase: false
+  force_scale_curriculum: false
+command_curriculum:
+  level: 0
+  resampling_time_s: 3.0
+  cases: [stand, vx_pos_0.1, vx_neg_0.1, vx_pos_0.2, vx_neg_0.2, yaw_pos_0.1, yaw_neg_0.1, yaw_pos_0.2, yaw_neg_0.2]
+precision_reward:
+  physical_scale: 0.10
+  precision_twist: 1.0
+  cross_axis: 0.5
+  integrated_error: 0.25
+  wrong_sign: 0.5
+  stand: 1.0
+observation:
+  lower_dim: 581
+  upper_dim: 575
+  critic_dim: 128
+training:
+  smoke_num_envs: 64
+  smoke_updates: 2
+  capacity_target_envs: 2048
+  capacity_fallback_envs: 1024
+  capacity_updates: 2
+  formal_gate_update: 100
+  max_total_updates: 1500
+  wall_clock_limit_s: 27000
+prohibited_loads:
+  pretrained_actor: false
+  onnx_runtime: false
+  old_checkpoint: false
+  warmstart: false
